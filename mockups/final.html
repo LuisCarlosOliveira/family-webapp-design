@@ -117,7 +117,7 @@ section.on{display:block}
 .tr-top .hint{font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px}
 .kbtn{border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-size:13px;letter-spacing:.04em}
 .kbtn.on{background:var(--fio);color:var(--papel);border-color:var(--fio)}
-#treesvg{width:100%;height:auto;display:block;touch-action:none;background:var(--papel);border:none;overflow:hidden}
+#treesvg{width:100%;height:auto;display:block;touch-action:pan-x pan-y pinch-zoom;background:var(--papel);border:none;overflow:hidden}
 .edge{stroke:var(--sepia);stroke-width:1.25;fill:none;opacity:.55}
 .edge.lit{stroke:var(--fio);stroke-width:2.5;opacity:1}
 .edge.dim{opacity:.18;transition:opacity .5s ease}
@@ -146,6 +146,7 @@ section.on{display:block}
 .expandbtn{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--azul);cursor:pointer;border:1px solid var(--line);border-radius:2px;padding:6px 12px}
 #insp{position:fixed;right:24px;top:96px;max-width:420px;max-height:78vh;overflow-y:auto;background:var(--pagina);border:1px solid var(--line);padding:16px 18px;z-index:60;display:none;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 #insp.open{display:block}
+@media (max-width:640px){#insp{left:12px;right:12px;top:auto;bottom:12px;max-width:none;max-height:50vh}}
 #insp .close{position:absolute;top:8px;right:8px;font-size:11px;border:1px solid var(--line);border-radius:2px;padding:2px 8px}
 #insp .rl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fio)}
 #insp .nm2{font-family:var(--fd);font-size:22px;margin:2px 0 4px}
@@ -158,6 +159,7 @@ section.on{display:block}
 #insp .link button{font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:2px;margin:2px 4px 0 0}
 #insp .note{font-size:12px;color:var(--tinta-cls);margin-top:8px;font-style:italic}
 #insp .src button{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:2px;margin:2px 4px 0 0}
+#insp,#insp .ev span,#insp .link,#insp .note{overflow-wrap:anywhere;word-break:break-word}
 #kin{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--pagina);border:1px solid var(--fio);padding:10px 18px;font-family:var(--fd);font-style:italic;font-size:16px;z-index:70;display:none}
 #kin.open{display:block}
 
@@ -194,7 +196,7 @@ section.on{display:block}
 
 .diario{list-style:none;padding:0;margin:0 0 8px;width:100%}
 .diario li{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--fd);font-size:17px;line-height:1.65;align-items:start}
-.diario li b{font-variant-numeric:tabular-nums;color:var(--fio);font-weight:600;white-space:nowrap}
+.diario li b{font-variant-numeric:tabular-nums;color:var(--fio);font-weight:600;white-space:nowrap;margin-right:6px}
 .diario .estado{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--fio);background:var(--pagina);color:var(--fio);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;width:fit-content}
 .desc{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
 .desc th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-cls);border-bottom:1px solid var(--line);padding:6px 8px}
@@ -262,6 +264,9 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
       <button class="porta" data-go="historia"><span class="small">ler</span><strong>A história</strong></button>
       <button class="porta" data-go="arquivo"><span class="small">abrir</span><strong>O arquivo</strong></button>
       <button class="porta" data-go="arvore"><span class="small">ver</span><strong>A árvore</strong></button>
+      <button class="porta" data-go="lugares"><span class="small">mapa</span><strong>Os lugares</strong></button>
+      <button class="porta" data-go="vidas"><span class="small">linhas</span><strong>As vidas</strong></button>
+      <button class="porta" data-go="caderno"><span class="small">ler</span><strong>O caderno</strong></button>
     </div>
   </div>
 </section>
@@ -796,8 +801,11 @@ function parseCota(s) {
   const t = s.text || "";
   const cota = (t.match(/PT\/[A-Z]+\/[^\s|]+/) || [""])[0];
   const fol = (t.match(/fl\.?\s*[\d]+v?(-[\d]+v?)?/) || [""])[0];
+  const img = (t.match(/img\s*\d+\/\d+/) || [""])[0];
+  const pg = (t.match(/\bp\d+\b/) || [""])[0];
+  const page = fol || img || pg;
   const as = (t.match(/assento n\.?[ºo]\s*[\d]+/) || [""])[0];
-  return { cota, fol, as };
+  return { cota, fol: page, as };
 }
 function openFolio(id) {
   const s = S[id]; if (!s) return;
@@ -956,8 +964,6 @@ const treePos = {};
   Object.values(treePos).forEach(t=>{ t.x += shift; });
 })();
 const coupleMid = fam => { const a = treePos[fam.husb], b = treePos[fam.wife]; return a && b ? (a.x + b.x) / 2 : (a || b).x; };
-const bandY = g => 40 + (10 - g) * 200;
-
 function renderTree() {
   tsvg.innerHTML = "";
   for (const k in nodesById) delete nodesById[k];
@@ -984,6 +990,9 @@ function renderTree() {
     const unionY = a.y + CARD_H + 40;
     const un = el("circle", { cx: mid, cy: unionY, r: 10, class: "union", "data-fam": f.id });
     un.style.cursor = "pointer";
+    un.setAttribute("tabindex","0");
+    un.setAttribute("role","button");
+    un.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openUnion(f.id); } });
     tsvg.appendChild(un);
     [f.husb, f.wife].forEach(id => {
       const p = treePos[id];
@@ -1030,31 +1039,34 @@ function renderTree() {
     if (fullName.length > 16) {
       const parts = fullName.split(" ").filter(Boolean);
       let acc = ""; let idx = 0;
-      for (idx = 0; idx < parts.length && (acc + parts[idx]).length <= 13; idx++) { acc += parts[idx] + " "; }
+      for (idx = 0; idx < parts.length && (acc + parts[idx]).length <= 14; idx++) { acc += parts[idx] + " "; }
       const l1 = parts.slice(0, idx);
       let rest = parts.slice(idx), acc2 = ""; let j = 0;
-      for (j = 0; j < rest.length && (acc2 + rest[j]).length <= 13; j++) { acc2 += rest[j] + " "; }
+      for (j = 0; j < rest.length && (acc2 + rest[j]).length <= 14; j++) { acc2 += rest[j] + " "; }
       const l2 = rest.slice(0, j);
       const l3 = rest.slice(j);
-      if (l2.length && (l1.join(" ").length <= 14 && l2.join(" ").length <= 14 && (!l3.length || l3.join(" ").length <= 14))) {
+      if (l1.length) {
         nm.textContent = l1.join(" ");
-        nameLines = l3.length ? 3 : 2;
-        if (nameLines === 3) {
-          const nm2 = el("text", { x: 12, y: 44, class: "cardname" }); nm2.textContent = l2.join(" "); g.appendChild(nm2);
-          const nm3 = el("text", { x: 12, y: 66, class: "cardname" }); nm3.textContent = l3.join(" "); g.appendChild(nm3);
-        } else {
-          const nm2 = el("text", { x: 12, y: 44, class: "cardname" }); nm2.textContent = l2.join(" "); g.appendChild(nm2);
+        if (l2.length) {
+          nameLines = l3.length ? 3 : 2;
+          if (nameLines === 3) {
+            const nm2 = el("text", { x: 12, y: 44, class: "cardname" }); nm2.textContent = l2.join(" "); g.appendChild(nm2);
+            const nm3 = el("text", { x: 12, y: 66, class: "cardname" }); nm3.textContent = l3.join(" "); g.appendChild(nm3);
+          } else {
+            const nm2 = el("text", { x: 12, y: 44, class: "cardname" }); nm2.textContent = l2.join(" "); g.appendChild(nm2);
+          }
         }
-      } else nm.textContent = fullName.length > 18 ? fullName.slice(0, 17) + "…" : fullName;
+      } else nm.textContent = fullName;
     } else nm.textContent = fullName;
     nm.setAttribute("y", nameLines === 3 ? 20 : (nameLines === 2 ? 22 : 24));
     g.appendChild(nm);
     const yr = el("text", { x: 12, y: nameLines === 3 ? 82 : (nameLines === 2 ? 64 : 44), class: "cardyears" }); yr.textContent = yearsOf(p.id); g.appendChild(yr);
     if (nameLines < 3) { const pl = el("text", { x: 12, y: nameLines === 2 ? 82 : 62, class: "cardplace" }); pl.textContent = placOf(p.id).split(",")[0]; g.appendChild(pl); }
-    if ((I[p.id].events || []).some(e => (e.citations || []).length)) { const mk = el("text", { x: CARD_W - 16, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "12px"; g.appendChild(mk); }
+    const csNode = citationsOf(p.id);
+    if (csNode.length) { const mk = el("text", { x: CARD_W - 18, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "13px"; mk.style.cursor = "pointer"; mk.setAttribute("role","button"); mk.setAttribute("aria-label","abrir fólio"); mk.addEventListener("click", e => { e.stopPropagation(); openFolio(csNode[0].sour); }); g.appendChild(mk); }
     g.addEventListener("click", () => kinMode ? kinPick(p.id) : select(p.id));
     g.addEventListener("dblclick", () => { const cs = citationsOf(p.id); if (cs && cs.length) openFolio(cs[0].sour); else select(p.id); });
-    g.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); kinMode ? kinPick(p.id) : select(p.id); } });
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kinMode ? kinPick(p.id) : select(p.id); } });
     tsvg.appendChild(g); nodesById[p.id] = g;
   });
   const btn = document.createElement("button");
@@ -1068,8 +1080,10 @@ function renderTree() {
   fitTree();
 }
 function fitTree() {
-  const xs = Object.values(treePos).map(t => t.x);
-  const ys = Object.values(treePos).map(t => t.y);
+  const entries = Object.keys(treePos).filter(id => !I[id] || (I[id].generation || 1) <= maxGenShown).map(id => treePos[id]);
+  const xs = entries.map(t => t.x);
+  const ys = entries.map(t => t.y);
+  if (!xs.length) return;
   const minX = Math.min(...xs) - 160, maxX = Math.max(...xs) + 160;
   const minY = 0, maxY = Math.max(...ys) + 160;
   tsvg.setAttribute("viewBox", minX + " " + minY + " " + (maxX - minX) + " " + (maxY - minY));
@@ -1103,13 +1117,12 @@ function select(id, focus) {
   const primary = cs.length ? "<button data-folio=\"" + cs[0].sour + "\" style=\"background:var(--fio);color:var(--papel);border-color:var(--fio)\">abrir fólio " + cs[0].sour + "</button>" : "";
   const evLines = (p.events || []).map(ev => {
     const y = yearOf(ev.date);
-    const label = ev.tag === "BIRT" ? "nascimento" : ev.tag === "DEAT" ? "óbito" : ev.tag === "OCCU" ? "ofício" : ev.tag === "RESI" ? "residência" : ev.tag === "MARR" ? "casamento" : ev.tag;
+    const label = ev.tag === "BIRT" ? "nascimento" : ev.tag === "DEAT" ? "óbito" : ev.tag === "OCCU" ? "ofício" : ev.tag === "RESI" ? "residência" : ev.tag === "MARR" ? "casamento" : ev.tag === "BAPM" ? "batismo" : ev.tag;
     const date = ev.date ? ev.date.replace(/\s+/g, " ") : "";
     const plac = ev.plac ? ev.plac.split(",")[0].trim() : "";
     return "<div class='ev'><b>" + label + "</b><span>" + [date, plac, ev.note || ev.value || ""].filter(Boolean).join(" · ") + "</span></div>";
   }).join("");
-  const famc = (p.famc || []).map(fid => F[fid]).filter(Boolean)[0];
-  const parents = famc ? ("<div class='link'><b style='color:var(--sepia)'>pais:</b> " + (famc.husb ? nameOf(famc.husb) : "—") + " × " + (famc.wife ? nameOf(famc.wife) : "—") + "</div>") : "";
+  const parents = (p.famc || []).map(fid => { const f = F[fid]; if (!f) return ""; return "<div class='link'><b style='color:var(--sepia)'>pais:</b> " + (f.husb ? nameOf(f.husb) : "—") + " × " + (f.wife ? nameOf(f.wife) : "—") + "</div>"; }).join("");
   const spouses = (p.fams || []).map(fid => {
     const f = F[fid]; if (!f) return "";
     const sp = f.husb === id ? f.wife : f.husb;
@@ -1122,7 +1135,7 @@ function select(id, focus) {
     "<div class='dt'>" + [yearsOf(id), placOf(id), occOf(id)].filter(Boolean).join(" · ") + (p.sex ? " · " + (p.sex === "F" ? "feminino" : "masculino") : "") + " · G" + p.generation + "</div>" +
     "<div class='sec'><div class='sh'>eventos</div>" + (evLines || "<div class='ev'><span>—</span></div>") + "</div>" +
     (parents || spouses ? "<div class='sec'><div class='sh'>família</div>" + parents + spouses + "</div>" : "") +
-    "<div class='sec'><div class='sh'>fólios</div><div class='src'>" + primary + cs.slice(1, 4).map(c => "<button data-folio=\"" + c.sour + "\">" + c.sour + (c.page ? " " + c.page.split(",")[0] : "") + "</button>").join("") + "</div></div>" +
+    "<div class='sec'><div class='sh'>fólios</div><div class='src'>" + primary + cs.slice(1).map(c => "<button data-folio=\"" + c.sour + "\">" + c.sour + (c.page ? " " + c.page.split(",")[0] : "") + "</button>").join("") + "</div></div>" +
     note;
   insp.classList.add("open");
   insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
@@ -1137,6 +1150,7 @@ function clearSel() {
   edgeList.forEach(e => e.el.classList.remove("lit", "dim"));
   $("#insp").classList.remove("open");
   $("#kin").classList.remove("open");
+  const kh = $("#kh"); if (kh) kh.textContent = "seleciona uma pessoa para acender a linhagem";
 }
 let needleEl = null;
 function runNeedle(edges) {
@@ -1244,8 +1258,8 @@ function kinName(a, b) {
     const people = DATA.individuals.filter(p => (p.events || []).some(ev => ((ev.plac || "") + " " + nameOf(p.id)).toLowerCase().includes(n.lab.toLowerCase().split(",")[0])));
     const srcs = DATA.sources.filter(s => (s.title + " " + s.text).toLowerCase().includes(n.lab.toLowerCase().split(",")[0]));
     $("#lbody").innerHTML = "<div class='lp-t'>" + n.lab + (n.dash ? "" : " · " + (counts[n.id] || 0) + " nascimentos") + "</div><p class='nar'>" + n.nar + "</p>" +
-      (people.length ? "<div class='small' style='margin:10px 0 4px'>pessoas</div><ul>" + people.slice(0, 8).map(p => "<li>" + nameOf(p.id) + "</li>").join("") + "</ul>" : "") +
-      (srcs.length ? "<div class='small' style='margin:10px 0 4px'>fólios</div><div class='src'>" + srcs.slice(0, 4).map(s => "<button data-folio=\"" + s.id + "\">" + s.id + "</button>").join("") + "</div>" : "");
+      (people.length ? "<div class='small' style='margin:10px 0 4px'>pessoas (" + people.length + ")</div><ul>" + people.map(p => "<li>" + nameOf(p.id) + "</li>").join("") + "</ul>" : "<div class='small' style='margin:10px 0 4px'>sem pessoas registadas nesta coleção</div>") +
+      (srcs.length ? "<div class='small' style='margin:10px 0 4px'>fólios (" + srcs.length + ")</div><div class='src'>" + srcs.map(s => "<button data-folio=\"" + s.id + "\">" + s.id + "</button>").join("") + "</div>" : "<div class='small' style='margin:10px 0 4px'>sem fólios nesta coleção</div>");
     $("#lbody").querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
   }
   let jn = 0;
@@ -1272,7 +1286,8 @@ function kinName(a, b) {
 function renderVidas() {
   const vl = $("#vlist"); vl.innerHTML = "";
   const T0 = 1801, T1 = 2026;
-  const rows = DATA.individuals.slice().sort((a, b) => (+String(yearsOf(a.id)).split("–")[0] || 0) - (+String(yearsOf(b.id)).split("–")[0] || 0));
+  const estYear = id => { const y = String(yearsOf(id)).split("–")[0].replace(/[^0-9]/g, ""); return +y || (I[id] ? [null,1991,1962,1933,1905,1875,1845,1815,1785,1760,1735][I[id].generation] || 0 : 0); };
+  const rows = DATA.individuals.slice().sort((a, b) => estYear(a.id) - estYear(b.id));
   rows.forEach(p => {
     const [bs, ds] = String(yearsOf(p.id)).split("–");
     const b = +bs || null, d = +ds || null;
