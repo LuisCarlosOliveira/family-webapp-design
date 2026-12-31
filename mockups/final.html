@@ -565,10 +565,10 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
     <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">E. Tabuadelo 1900–1910 — casamentos (PGMR69) e varredura de nascimentos 1911–1921</h4>
     <p style="font-size:13px;margin:0 0 10px">Linhagem Vaz + Mendes em Tabuadelo (Boa-Vista): António Vaz d'Araújo × Anna Isabel Mendes (5 filhas casadas 1900–1909, 2 com dispensa de 4.º grau). Albano Vaz (filho de José Vaz d'Araújo × Anna da Costa) × Bernardina Vaz (filha de José Alves × Emília Vaz) casaram 6 Dez 1908. Varredura de 8 nascimentos «Vaz Mendes» em Tabuadelo/Polvoreira (1911–1921): 0 pares pai Vaz + mãe Mendes directos; Joaquim Vaz Mendes provavelmente nascido após 1921.</p>
 
-    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">F. Hipótese Pe. Abílio Leite Sampaio (padrinho em Jugueiros 1909)</h4>
+    <h4 id="hip-f" style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">F. Hipótese Pe. Abílio Leite Sampaio (padrinho em Jugueiros 1909)</h4>
     <p style="font-size:13px;margin:0 0 10px">Pista oral: padre com estátua num jardim da Maia. Candidato: Pe. Abílio Leite Sampaio (1881–1953), pároco de Vila Nova da Barca (Maia) ~32 anos, homenageado com busto em bronze. Foi padrinho em Jugueiros em 1909 (batismo de Guilhermina, 17 Dez 1889, fl. 12–12v, PFLG07/001/0022). Hipótese: pode ser o pai de José Maria de Oliveira (G4) ou o padrinho do casamento. A testar via Assento 15/02/1933 (Civil Online) e via inventário TCFLG/077/03542 (CRAV/ADPRT). Confirmado óbito na Barca, Maia (10 Jun 1953, reg. 274); irmão de Albina/Guilhermina (1889). Fora do .ged até confirmação.</p>
 
-    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">G. Dispensa canónica (casamentos com consanguinidade)</h4>
+    <h4 id="hip-g" style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">G. Dispensa canónica (casamentos com consanguinidade)</h4>
     <p style="font-size:13px;margin:0 0 10px">Casamentos que exigiram autorização eclesiástica por consanguinidade: Francisco da Costa × Maria de Freitas [Pereira] (11 Abr 1840, Lagares, fl. 98v, dispensa canónica — provável parentesco). António Vaz d'Araújo × Anna Isabel Mendes (Tabuadelo, 2 filhas com dispensa de 4.º grau, 1903 e 1909). Estas dispensas são pistas de parentesco próximo entre os nubentes.</p>
 
     <h3 style="font-size:20px;margin:26px 0 6px">Próximos passos</h3>
@@ -760,8 +760,8 @@ const CONTEXT = {
  "I11": "Tecedeira (governo de casa). Casou com Ignacio Teixeira em 1869. Mãe de José Teixeira (1901).",
  "I4": "Nascido 15 Fev 1933 em Vila Fria. Filho de José Maria de Oliveira × Guilhermina Leite. Casado com Maria do Rosário Sousa Teixeira. A testar: Assento 15/02/1933 desbloqueia G4 e G5.",
  "I5": "Nascida 1933. Filha de José Teixeira × Maria da Conceição de Sousa. Casada com Moisés Leite de Oliveira.",
- "I8": "Hipótese: pai pode ser Pe. Abílio Leite Sampaio (padrinho em Jugueiros 1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses B/D.",
- "I9": "Hipótese: pode ser Guilhermina Leite (Jugueiros 1902/1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses B/D.",
+ "I8": "Hipótese: pai pode ser Pe. Abílio Leite Sampaio (padrinho em Jugueiros 1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses F.",
+ "I9": "Hipótese: pode ser Guilhermina Leite (Jugueiros 1902/1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses F.",
  "I22": "Casamento com Maria de Freitas (11 Abr 1840, Lagares) com dispensa canónica (consanguinidade provável). Avós: Manoel da Costa × Custodia Maria e Manoel Pereira × Thereza de Freitas.",
  "I26": "João Baptista, falecido 3 Ago 1816 (ou 1827). Casado com Anna Maria. Pai de Vicente (1835) e Joanna Maria (1815).",
  "I1": "Probando (tu). Nascido 5 Jul 1991, Portugal. Filho de Carlos Manuel Teixeira de Oliveira × Maria Emília da Silva Mendes.",
@@ -769,6 +769,11 @@ const CONTEXT = {
  "I3": "Mãe (Maria Emília da Silva Mendes). Nascida 1962. Filha de Joaquim Vaz Mendes × Teresa de Jesus da Silva.",
  "I48": "Paternal 7th great-grandfather (Gen 10). Natural de Margaride [?] (incerto). Documentado via @S13@ (casamento de Manoel da Costa × Custodia Maria, Mai 1801, Lagares).",
  "I49": "Paternal 7th great-grandmother (Gen 10). Natural de Margaride [?] ou Serzedo [?] (incerto). Documentado via @S13@ e @S14@.",
+};
+const HYPO_TARGET = {
+  "I8": "#hip-f", "I9": "#hip-f",
+  "I17": "#hipoteses", "I16": "#hipoteses",
+  "I22": "#hip-g", "I4": "#hip-f", "I5": "#hip-f",
 };
 const SEX = p => p.sex === "F";
 function genWord(g, sex, teu) {
@@ -1195,7 +1200,7 @@ function select(id, focus) {
     note;
   insp.classList.add("open");
   insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
-  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); setTimeout(() => { const hs = [...document.querySelectorAll("#caderno h3")].find(h => /Hipóteses/i.test(h.textContent)); if (hs) { const y = hs.getBoundingClientRect().top + window.scrollY - 60; window.scrollTo({top: y, behavior: "auto"}); } }, 400); });
+  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); const target = b.getAttribute("data-hypo") || "#caderno h3:nth-of-type(5)"; setTimeout(() => { const el = document.querySelector(target); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top: y, behavior: "auto"}); el.style.outline = "2px solid var(--fio)"; setTimeout(() => { el.style.outline = ""; }, 2000); } }, 400); });
   tsvg.classList.add("litmode");
   $("#kh").textContent = nameOf(id) + " · esc limpa o foco";
 }
