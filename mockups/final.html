@@ -1003,8 +1003,9 @@ const treePos = {};
     }
   });
   DATA.individuals.forEach(p=>{ if(treePos[p.id] && treePos[p.id].y==null) treePos[p.id].y = bandY(p.generation||1); if(treePos[p.id] && treePos[p.id].x==null) treePos[p.id].x = 0; });
-  // center the whole tree horizontally around 0
-  const allX = Object.values(treePos).map(t=>t.x);
+  // center the visible generations horizontally around 0
+  const visibleX = Object.keys(treePos).filter(id => !I[id] || (I[id].generation || 1) <= maxGenShown).map(id => treePos[id].x);
+  const allX = visibleX.length ? visibleX : Object.values(treePos).map(t=>t.x);
   const minX = Math.min(...allX), maxX = Math.max(...allX);
   const shift = -(minX+maxX)/2;
   Object.values(treePos).forEach(t=>{ t.x += shift; });
