@@ -803,7 +803,7 @@ function goView(id) {
   nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === id); if (b.dataset.v === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   const _url = new URL(location.href); _url.searchParams.set("view", id); history.replaceState(null, "", _url.toString());
   clearSel();
-  window.scrollTo(0, 0);
+  window.scrollTo({top: 0, behavior: "instant"});
   if (id === "arvore") requestAnimationFrame(renderTree);
 }
 document.querySelectorAll(".porta").forEach(b => b.onclick = () => goView(b.dataset.go));
