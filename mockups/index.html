@@ -1116,7 +1116,7 @@ function select(id, focus) {
     const ch = (f.chil || []).map(c => nameOf(c)).join(", ");
     return "<div class='link'><b style='color:var(--sepia)'>cônjuge:</b> " + (sp ? nameOf(sp) : "—") + (ch ? " · filhos: " + ch : "") + "</div>";
   }).join("");
-  const note = p.note ? "<details class='note' style='margin-top:8px'><summary style='cursor:pointer;font-size:11px;color:var(--tinta-cls)'>nota original do GEDCOM</summary><div style='font-size:11.5px;color:var(--tinta-cls);margin-top:4px;white-space:pre-wrap'>" + p.note.replace(/</g, "&lt;") + "</div></details>" : "";
+  const note = p.note ? "<div class='sec'><div class='sh'>notas e origem</div><div style='font-size:12px;color:var(--tinta);line-height:1.5;max-height:160px;overflow-y:auto;padding:6px 8px;background:var(--papel);border:1px solid var(--line);border-radius:2px;white-space:pre-wrap'>" + p.note.replace(/</g, "&lt;") + "</div></div>" : "";
   insp.innerHTML = "<button class='close' onclick=\"clearSel()\">fechar Esc</button>" +
     "<div class='rl'>" + rl + "</div><div class=\"nm2\">" + nameOf(id) + "</div>" +
     "<div class='dt'>" + [yearsOf(id), placOf(id), occOf(id)].filter(Boolean).join(" · ") + (p.sex ? " · " + (p.sex === "F" ? "feminino" : "masculino") : "") + " · G" + p.generation + "</div>" +
