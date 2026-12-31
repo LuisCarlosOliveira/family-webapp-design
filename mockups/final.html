@@ -125,8 +125,8 @@ section.on{display:block}
 .copy{border:1px solid var(--sepia);border-radius:2px;padding:6px 12px;font-size:12px;margin-top:6px}
 .copy:hover,.copy:focus-visible{background:var(--sepia);color:var(--papel)}
 
-#arvore .wrap{display:grid;gap:12px;max-width:1240px;margin:0 auto;padding:16px 24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tr-top{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+#arvore .wrap{display:grid;gap:8px;max-width:1240px;margin:0 auto;padding:8px 24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tr-top{display:flex;gap:10px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
 .tr-top .hint{font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px}
 .kbtn{border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-size:13px;letter-spacing:.04em}
 .kbtn.on{background:var(--fio);color:var(--papel);border-color:var(--fio)}
@@ -344,8 +344,8 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
 
 <section id="arvore" aria-label="árvore">
   <div class="wrap">
-    <h2 style="font-size:30px;margin-bottom:6px">A árvore, dez gerações</h2>
-    <div class="small" style="margin:0 0 10px">Apêndice vivo I</div>
+    <h2 style="font-size:24px;margin-bottom:2px">A árvore, dez gerações</h2>
+    <div class="small" style="margin:0 0 4px;font-size:10px">Apêndice vivo I</div>
     <div class="tr-top">
       <button class="kbtn" id="kb" aria-pressed="false">Como se ligam?</button>
       <span class="hint" id="kh">seleciona uma pessoa para acender a linhagem</span>
@@ -959,7 +959,7 @@ document.addEventListener("click", e => { const a = e.target.closest(".ancora, .
 
 const CARD_W = 220, CARD_H = 110;
 const TREE_TOP = 40, GEN_H = 200;
-let maxGenShown = 7;
+let maxGenShown = 10;
 const byGen = {};
 DATA.individuals.forEach(p => { (byGen[p.generation] = byGen[p.generation] || []).push(p); });
 const treePos = {};
