@@ -38,7 +38,9 @@ input,textarea,select{caret-color:var(--fio)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:8px 12px;min-height:44px;min-width:44px}
 button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+button:active,a:active,.porta:active,.ancora:active,.kbtn:active,.expandbtn:active,.nmchip:active{transform:translateY(1px)}
 svg [tabindex]:focus-visible,.vrow:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+button:active,a:active,.porta:active,.ancora:active,.kbtn:active,.expandbtn:active,.nmchip:active{transform:translateY(1px)}
 h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 
 .topbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--pagina);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 16px;z-index:50}
@@ -98,7 +100,7 @@ section.on{display:block}
 ::placeholder{color:var(--tinta-cls)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .fcard{background:var(--papel);padding:12px 16px;min-height:92px;display:flex;flex-direction:column;gap:5px;text-align:left;transition:background .2s ease}
-.fcard:hover{background:var(--pagina)}
+.fcard:hover,.fcard:focus-visible{background:var(--pagina)}
 .fcard .cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fio);font-weight:600}
 .fcard .tt{font-family:var(--fd);font-size:17px;line-height:1.3}
 .fcard .cota{font-size:12.5px;color:var(--sepia);font-variant-numeric:tabular-nums;margin-top:auto}
@@ -116,12 +118,12 @@ section.on{display:block}
 .fo-body .unc{border-bottom:1px dotted var(--sepia);font-style:italic}
 .fo-body .sig{font-family:var(--fs);font-size:19px;color:var(--sepia)}
 .nmchip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border:1px solid var(--line);border-radius:2px;font-size:13px;cursor:pointer}
-.nmchip:hover{border-color:var(--fio);background:var(--pagina)}
+.nmchip:hover,.nmchip:focus-visible{border-color:var(--fio);background:var(--pagina)}
 .kbtn:hover,.expandbtn:hover{background:var(--pagina);border-color:var(--fio)}
 .cita{border:1px solid var(--line);padding:12px 14px;margin-bottom:12px}
 .cita b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--tinta-cls);margin-bottom:6px}
 .copy{border:1px solid var(--sepia);border-radius:2px;padding:6px 12px;font-size:12px;margin-top:6px}
-.copy:hover{background:var(--sepia);color:var(--papel)}
+.copy:hover,.copy:focus-visible{background:var(--sepia);color:var(--papel)}
 
 #arvore .wrap{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding:40px 24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tr-top{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
@@ -149,6 +151,7 @@ section.on{display:block}
 .node .cardyears{font-family:var(--fu);font-size:18px;fill:var(--sepia)}
 .node .cardplace{font-family:var(--fu);font-size:17px;fill:var(--tinta-cls)}
 .node .dim .cardrect{opacity:.45}
+.node.kin-pick .cardrect{stroke:var(--fio);stroke-width:2.5;stroke-dasharray:4 2}
 .node .dim .cardname,.node .dim .cardyears,.node .dim .cardplace{display:none}
 .litmode .node.dim .cardyears,.litmode .node.dim .cardplace,.litmode .node.dim .cardname{display:none}
 .litmode .node.dim .cardrect{opacity:.45}
@@ -181,7 +184,7 @@ section.on{display:block}
 .mplace .discfill{fill:var(--sepia);opacity:.12}
 .mplace .mlab{font-size:12px;fill:var(--tinta);text-anchor:middle;font-family:var(--fu)}
 .mplace .mnum{font-size:12px;fill:var(--sepia);text-anchor:middle;font-weight:700;font-family:var(--fu)}
-.mplace:hover .disc,.mplace.sel .disc{stroke:var(--fio)}
+.mplace:hover .disc,.mplace:focus-visible .disc,.mplace.sel .disc{stroke:var(--fio)}
 .roda .disc{stroke:var(--fio)}
 .roda .discfill{fill:var(--fio);opacity:.1}
 .jbtn{border:1px solid var(--tinta);border-radius:2px;padding:8px 14px;font-size:13px;margin-top:10px}
@@ -196,7 +199,7 @@ section.on{display:block}
 .vaxis .va-spacer{grid-column:1}
 .vaxis .va-track{grid-column:2;display:flex;justify-content:space-between}
 .vrow{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:2px 0;cursor:pointer;min-height:44px}
-.vrow:hover .vn{color:var(--fio)}
+.vrow:hover .vn,.vrow:focus-visible .vn{color:var(--fio)}
 .vrow .vn{font-size:12.5px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vrow .vbar{position:relative;height:12px}
 .vrow .b{position:absolute;top:4px;height:4px;border-radius:2px}
@@ -254,12 +257,13 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">saltar para o conteúdo</a>
 <div class="topbar">
   <span class="brand">Fólio de Família</span>
-  <nav id="nav"></nav>
+  <nav id="nav" aria-label="vistas"></nav>
   <span class="right"><button id="sala" aria-pressed="false">sala de arquivo</button></span>
 </div>
-<main>
+<main id="main">
 
 <section id="capa" class="on" aria-label="capa">
   <div class="capa-in">
@@ -785,8 +789,8 @@ function goView(id) {
   kinMode = false; kinA = null;
   const _kb = document.getElementById("kb"); if (_kb) { _kb.classList.remove("on"); _kb.setAttribute("aria-pressed", "false"); }
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
-  nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === id); b.setAttribute("aria-current", b.dataset.v === id ? "page" : "false"); });
-  history.replaceState(null, "", "?view=" + id);
+  nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === id); if (b.dataset.v === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  const _url = new URL(location.href); _url.searchParams.set("view", id); history.replaceState(null, "", _url.toString());
   clearSel();
   window.scrollTo(0, 0);
   if (id === "arvore") requestAnimationFrame(renderTree);
@@ -797,6 +801,7 @@ if (vq && VIEWS.some(v => v[0] === vq)) goView(vq); else nav.querySelector("butt
 $("#sala").onclick = () => { const on = document.documentElement.dataset.v === "sala"; document.documentElement.dataset.v = on ? "assento" : "sala"; $("#sala").setAttribute("aria-pressed", String(!on)); $("#sala").textContent = on ? "sala de arquivo" : "voltar ao papel"; rebuildColors(); };
 if (!new URLSearchParams(location.search).get("v") && window.matchMedia("(prefers-color-scheme: dark)").matches) $("#sala").click();
 if (new URLSearchParams(location.search).get("v") === "sala") $("#sala").click();
+$("#sala").addEventListener("click", () => { const on = document.documentElement.dataset.v === "sala"; const url = new URL(location.href); if (on) url.searchParams.delete("v"); else url.searchParams.set("v", "sala"); history.replaceState(null, "", url.toString()); });
 
 (function () {
   const CAP = [DATA.meta.counts.individuals, DATA.meta.generations, DATA.meta.counts.families, DATA.meta.counts.sources];
@@ -885,7 +890,7 @@ function openFolio(id) {
       const txt = prefix + " — " + s.title + ". " + [c2.cota, c2.fol, c2.as].filter(Boolean).join(", ") + ". In: " + r + " (" + host + "). Consulta 2026-12-30.";
       b.innerHTML = "<div class='cita'><b>Citação curta</b>" + c2.cota + " " + c2.fol + "</div><div class='cita'><b>Citação completa</b>" + txt + "</div>";
       const cb = document.createElement("button"); cb.className = "copy"; cb.textContent = "copiar citação";
-      cb.onclick = () => { try { navigator.clipboard.writeText(txt); cb.textContent = "copiado"; } catch (e) { cb.textContent = txt; } };
+      cb.onclick = async () => { try { await navigator.clipboard.writeText(txt); cb.textContent = "copiado"; setTimeout(() => { cb.textContent = "copiar citação"; }, 1800); } catch (e) { cb.textContent = "copiar citação"; } };
       b.appendChild(cb);
     }
   }
@@ -897,9 +902,9 @@ function fmtTrans(t) {
   h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--azul);text-decoration:underline;word-break:break-all">$1</a>');
   return h;
 }
-let _lastFocus = null;
-function closeFolio() { folio.classList.remove("open"); folio.setAttribute("aria-hidden", "true"); folio.setAttribute("inert", ""); document.body.classList.remove("pinned"); if (_lastFocus) { try { _lastFocus.focus(); } catch(e){} _lastFocus = null; } }
-function closeLb() { const lb = $("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lb.setAttribute("inert", ""); if (_lastFocus) { try { _lastFocus.focus(); } catch(e){} _lastFocus = null; } }
+let _lastFocus = null, _lastFocusLb = null;
+function closeFolio() { const wasOpen = folio.classList.contains("open"); folio.classList.remove("open"); folio.setAttribute("aria-hidden", "true"); folio.setAttribute("inert", ""); document.body.classList.remove("pinned"); folio.removeEventListener("keydown", trapFocus); if (wasOpen && _lastFocus) { try { _lastFocus.focus(); } catch(e){} _lastFocus = null; } }
+function closeLb() { const lb = $("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lb.setAttribute("inert", ""); if (_lastFocusLb) { try { _lastFocusLb.focus(); } catch(e){} _lastFocusLb = null; } else if (_lastFocus) { try { _lastFocus.focus(); } catch(e){} _lastFocus = null; } }
 $("#foclose").onclick = closeFolio;
 document.addEventListener("click", e => { const a = e.target.closest(".ancora, .fcard"); if (!a) return; const id = a.dataset.folio; if (id) { e.preventDefault(); openFolio(id); } });
 
@@ -1105,7 +1110,7 @@ function renderTree() {
     const yr = el("text", { x: 12, y: nameLines === 3 ? 82 : (nameLines === 2 ? 64 : 44), class: "cardyears" }); yr.textContent = yearsOf(p.id); g.appendChild(yr);
     if (nameLines < 3) { const pl = el("text", { x: 12, y: nameLines === 2 ? 82 : 62, class: "cardplace" }); pl.textContent = placOf(p.id).split(",")[0]; g.appendChild(pl); }
     const csNode = citationsOf(p.id);
-    if (csNode.length) { const mk = el("text", { x: CARD_W - 18, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "13px"; mk.style.cursor = "pointer"; mk.setAttribute("role","button"); mk.setAttribute("aria-label","abrir fólio"); mk.addEventListener("click", e => { e.stopPropagation(); openFolio(csNode[0].sour); }); mk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); e.preventDefault(); openFolio(csNode[0].sour); } }); g.appendChild(mk); }
+    if (csNode.length) { const mk = el("text", { x: CARD_W - 18, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "13px"; mk.style.cursor = "pointer"; mk.setAttribute("role","button"); mk.setAttribute("tabindex","0"); mk.setAttribute("aria-label","abrir fólio"); mk.addEventListener("click", e => { e.stopPropagation(); openFolio(csNode[0].sour); }); mk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); e.preventDefault(); openFolio(csNode[0].sour); } }); g.appendChild(mk); }
     g.addEventListener("click", () => kinMode ? kinPick(p.id) : select(p.id));
     g.addEventListener("dblclick", () => { const cs = citationsOf(p.id); if (cs && cs.length) openFolio(cs[0].sour); else select(p.id); });
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kinMode ? kinPick(p.id) : select(p.id); } });
@@ -1187,6 +1192,7 @@ function select(id, focus) {
   tsvg.classList.add("litmode");
   $("#kh").textContent = nameOf(id) + " · esc limpa o foco";
 }
+function trapFocus(e) { if (e.key !== "Tab") return; const focusable = folio.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'); if (!focusable.length) return; const first = focusable[0], last = focusable[focusable.length-1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
 function clearSel() {
   selected = null;
   const svgEl = document.getElementById("treesvg");
@@ -1225,8 +1231,8 @@ $("#kb").onclick = () => {
   $("#kin").classList.remove("open");
 };
 function kinPick(id) {
-  if (!kinA) { kinA = id; $("#kh").textContent = "primeira: " + nameOf(id) + " · agora a segunda"; return; }
-  const a = kinA, b = id; kinA = null; kinMode = false;
+  if (!kinA) { kinA = id; nodesById[id]?.classList.add("kin-pick"); $("#kh").textContent = "primeira: " + nameOf(id) + " · agora a segunda"; return; }
+  const a = kinA, b = id; if (nodesById[a]) nodesById[a].classList.remove("kin-pick"); kinA = null; kinMode = false;
   $("#kb").classList.remove("on"); $("#kb").setAttribute("aria-pressed", "false");
   const rel = kinName(a, b);
   const kin = $("#kin");
@@ -1370,9 +1376,10 @@ document.querySelectorAll(".evgrid a").forEach(a => {
     $("#lbimg").src = a.getAttribute("href");
     $("#lbimg").alt = "captura da sessão de pesquisa — " + (a.getAttribute("href").split("/").pop() || "");
     $("#lbcap").className = "lb-cap"; $("#lbcap").textContent = "captura da sessão de pesquisa · DigitArq · 30/12 · Esc para fechar";
-    _lastFocus = document.activeElement; $("#lb").classList.add("open");
+    _lastFocusLb = document.activeElement; $("#lb").classList.add("open");
     $("#lb").setAttribute("aria-hidden", "false");
     $("#lb").removeAttribute("inert");
+    setTimeout(() => { const x = $("#lbx"); if (x) x.focus(); }, 50);
   });
 });
 </script>
