@@ -674,14 +674,14 @@ Luís Carlos Mendes de Oliveira</pre>
     <h3 style="font-size:20px;margin:26px 0 6px">Caderno de imagens · evidências</h3>
     <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Oito capturas da sessão de pesquisa (DigitArq, 30/12). A identificação fólio a fólio fica para a produção; abre cada uma para a ver em grande.</p>
     <div class="evgrid">
-      <a href="assets/evidence/final_step_906.png"><img src="assets/evidence/final_step_906.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_4965.png"><img src="assets/evidence/final_step_4965.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_3867.png"><img src="assets/evidence/final_step_3867.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_4117.png"><img src="assets/evidence/final_step_4117.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_3662.png"><img src="assets/evidence/final_step_3662.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_2922.png"><img src="assets/evidence/final_step_2922.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_2668.png"><img src="assets/evidence/final_step_2668.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
-      <a href="assets/evidence/final_step_2070.png"><img src="assets/evidence/final_step_2070.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_906.png"><img src="assets/evidence/final_step_906.png" alt="captura da sessão de pesquisa — passo 906" loading="eager"></a>
+      <a href="assets/evidence/final_step_4965.png"><img src="assets/evidence/final_step_4965.png" alt="captura da sessão de pesquisa" loading="eager"></a>
+      <a href="assets/evidence/final_step_3867.png"><img src="assets/evidence/final_step_3867.png" alt="captura da sessão de pesquisa" loading="eager"></a>
+      <a href="assets/evidence/final_step_4117.png"><img src="assets/evidence/final_step_4117.png" alt="captura da sessão de pesquisa" loading="eager"></a>
+      <a href="assets/evidence/final_step_3662.png"><img src="assets/evidence/final_step_3662.png" alt="captura da sessão de pesquisa" loading="eager"></a>
+      <a href="assets/evidence/final_step_2922.png"><img src="assets/evidence/final_step_2922.png" alt="captura da sessão de pesquisa" loading="eager"></a>
+      <a href="assets/evidence/final_step_2668.png"><img src="assets/evidence/final_step_2668.png" alt="captura da sessão de pesquisa" loading="eager"></a>
+      <a href="assets/evidence/final_step_2070.png"><img src="assets/evidence/final_step_2070.png" alt="captura da sessão de pesquisa" loading="eager"></a>
     </div>
   </div>
 </section>
@@ -879,7 +879,8 @@ document.addEventListener("click", e => { const a = e.target.closest(".ancora, .
     ["vila fria","tabuadelo","pombeiro","lagares","figueiró","travanca","guimarães","margaride","torrados","torres vedras","valongo"].forEach(l => { if (title.includes(l)) lug = lug || l; });
     if (!lug) ["vila fria","tabuadelo","pombeiro","lagares","figueiró","travanca","guimarães","margaride","torrados","torres vedras","valongo"].forEach(l => { if (text.includes(l)) lug = lug || l; });
     const tipo = /casamento/.test(text + " " + title) ? "casamento" : /bapt/.test(text + " " + title) ? "batismo" : /escritura/.test(text + " " + title) ? "escritura" : /óbito|averb/.test(text + " " + title) ? "averbamento" : "registo";
-    const ym = (s.text || "").match(/1[6-9]\d\d/); const y = ym ? +ym[0] : null;
+    const txtClean = (s.text || "").replace(/https?:\/\/\S+/g, "").replace(/^PT\/[^|]*\|/, "");
+    const ym = txtClean.match(/1[6-9]\d\d/); const y = ym ? +ym[0] : null;
     const sec = y ? (Math.floor(y / 100) + 1) : "";
     return { lug, tipo, sec, yr: y };
   }
