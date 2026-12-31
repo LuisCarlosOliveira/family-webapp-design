@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="pt" data-v="assento">
+<html lang="pt-PT" data-v="assento">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fólio de Família — Oliveira &amp; Mendes: árvore genealógica, arquivo documental e lugares, Minho e Valongo, 1801–2026.">
 <title>Fólio de Família — Oliveira &amp; Mendes</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%238A3A32' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%238A3A32' stroke-width='1.5'/%3E%3Crect x='15' y='1' width='2' height='7' fill='%238A3A32'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,14 +29,15 @@
 html,body{margin:0;padding:0;background:var(--papel);color:var(--tinta);font-family:var(--fu);font-size:16px;line-height:1.55;scroll-behavior:smooth}
 body.pinned{overflow:hidden}
 a{color:var(--azul);text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:8px 12px;min-height:24px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:8px 12px;min-height:44px;min-width:44px}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+svg [tabindex]:focus-visible,.vrow:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0}
-.reduced *{transition:none !important;animation:none !important}
 
 .topbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--pagina);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 16px;z-index:50}
 .topbar .brand{font-family:var(--fd);font-size:19px;letter-spacing:-.02em;margin-right:12px;white-space:nowrap}
-.topbar nav{display:flex;gap:2px;overflow-x:auto}
+.topbar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.topbar nav::-webkit-scrollbar{height:4px}
 .topbar nav button{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-cls)}
 .topbar nav button.on{color:var(--tinta);border-bottom:2px solid var(--fio)}
 .topbar .right{margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -86,7 +88,7 @@ section.on{display:block}
 .arq-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
 .arq-top input,.arq-top select{background:var(--papel);border:1px solid var(--tinta-cls);padding:8px 10px;font:inherit;font-size:13px;border-radius:2px;color:var(--tinta)}
 ::placeholder{color:var(--tinta-cls)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .fcard{background:var(--papel);padding:12px 16px;min-height:92px;display:flex;flex-direction:column;gap:5px;text-align:left;transition:background .2s ease}
 .fcard:hover{background:var(--pagina)}
 .fcard .cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fio);font-weight:600}
@@ -224,6 +226,7 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
   #lpan{position:static}
 }
 @media (max-width:640px){
+  main{padding-top:96px}
   .contagens{flex-wrap:wrap;gap:18px}
   .contagens div{min-width:40%}
   .diario li{grid-template-columns:1fr;gap:4px}
@@ -816,7 +819,7 @@ function openFolio(id) {
   const tabbar = $("#fotabs"); tabbar.innerHTML = "";
   tabs.forEach((t, i) => { const b = document.createElement("button"); b.textContent = t; if (!i) b.classList.add("on"); b.onclick = () => { tabbar.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); renderTab(i); }; tabbar.appendChild(b); });
   renderTab(0);
-  folio.classList.add("open"); folio.setAttribute("aria-hidden", "false"); folio.removeAttribute("inert");
+  _lastFocus = document.activeElement; folio.classList.add("open"); folio.setAttribute("aria-hidden", "false"); folio.removeAttribute("inert"); document.body.classList.add("pinned");
   $("#fobody").focus();
   function renderTab(i) {
     const b = $("#fobody"); b.innerHTML = "";
@@ -859,7 +862,9 @@ function fmtTrans(t) {
   h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--azul);text-decoration:underline;word-break:break-all">$1</a>');
   return h;
 }
-function closeFolio() { folio.classList.remove("open"); folio.setAttribute("aria-hidden", "true"); folio.setAttribute("inert", ""); document.body.classList.remove("pinned"); }
+let _lastFocus = null;
+function closeFolio() { folio.classList.remove("open"); folio.setAttribute("aria-hidden", "true"); folio.setAttribute("inert", ""); document.body.classList.remove("pinned"); if (_lastFocus) { try { _lastFocus.focus(); } catch(e){} _lastFocus = null; } }
+function closeLb() { const lb = $("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lb.setAttribute("inert", ""); if (_lastFocus) { try { _lastFocus.focus(); } catch(e){} _lastFocus = null; } }
 $("#foclose").onclick = closeFolio;
 document.addEventListener("click", e => { const a = e.target.closest(".ancora, .fcard"); if (!a) return; const id = a.dataset.folio; if (id) { e.preventDefault(); openFolio(id); } });
 
@@ -1063,7 +1068,7 @@ function renderTree() {
     const yr = el("text", { x: 12, y: nameLines === 3 ? 82 : (nameLines === 2 ? 64 : 44), class: "cardyears" }); yr.textContent = yearsOf(p.id); g.appendChild(yr);
     if (nameLines < 3) { const pl = el("text", { x: 12, y: nameLines === 2 ? 82 : 62, class: "cardplace" }); pl.textContent = placOf(p.id).split(",")[0]; g.appendChild(pl); }
     const csNode = citationsOf(p.id);
-    if (csNode.length) { const mk = el("text", { x: CARD_W - 18, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "13px"; mk.style.cursor = "pointer"; mk.setAttribute("role","button"); mk.setAttribute("aria-label","abrir fólio"); mk.addEventListener("click", e => { e.stopPropagation(); openFolio(csNode[0].sour); }); g.appendChild(mk); }
+    if (csNode.length) { const mk = el("text", { x: CARD_W - 18, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "13px"; mk.style.cursor = "pointer"; mk.setAttribute("role","button"); mk.setAttribute("aria-label","abrir fólio"); mk.addEventListener("click", e => { e.stopPropagation(); openFolio(csNode[0].sour); }); mk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); e.preventDefault(); openFolio(csNode[0].sour); } }); g.appendChild(mk); }
     g.addEventListener("click", () => kinMode ? kinPick(p.id) : select(p.id));
     g.addEventListener("dblclick", () => { const cs = citationsOf(p.id); if (cs && cs.length) openFolio(cs[0].sour); else select(p.id); });
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kinMode ? kinPick(p.id) : select(p.id); } });
@@ -1249,7 +1254,7 @@ function kinName(a, b) {
     if (!n.dash) { const c = el("text", { y: 4, class: "mnum" }); c.textContent = counts[n.id] || "·"; g.appendChild(c); }
     const open = () => showPlace(n);
     g.addEventListener("click", open);
-    g.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     mapa.appendChild(g); nodesEl[n.id] = g;
   });
   function showPlace(n) {
@@ -1313,10 +1318,10 @@ renderVidas();
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeFolio(); clearSel(); kinMode = false; kinA = null; $("#kb").classList.remove("on"); closeLb(); }
 });
-function rebuildColors() { renderVidas(); }
+function rebuildColors() { renderVidas(); if (document.getElementById('treesvg')) renderTree(); }
 
 /* lightbox */
-function closeLb() { const lb = $("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lb.setAttribute("inert", ""); }
+// closeLb defined above (with focus restore)
 $("#lbx").onclick = closeLb;
 $("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
 document.querySelectorAll(".evgrid a").forEach(a => {
@@ -1324,7 +1329,7 @@ document.querySelectorAll(".evgrid a").forEach(a => {
     e.preventDefault();
     $("#lbimg").src = a.getAttribute("href");
     $("#lbcap").textContent = "captura da sessão de pesquisa · DigitArq · 30/12 · Esc para fechar";
-    $("#lb").classList.add("open");
+    _lastFocus = document.activeElement; $("#lb").classList.add("open");
     $("#lb").setAttribute("aria-hidden", "false");
     $("#lb").removeAttribute("inert");
   });
