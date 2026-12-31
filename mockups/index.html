@@ -1195,7 +1195,7 @@ function select(id, focus) {
     note;
   insp.classList.add("open");
   insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
-  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); setTimeout(() => { const hs = [...document.querySelectorAll("#caderno h3")].find(h => /Hipóteses/i.test(h.textContent)); if (hs) hs.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "start"}); }, 120); });
+  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); setTimeout(() => { const hs = [...document.querySelectorAll("#caderno h3")].find(h => /Hipóteses/i.test(h.textContent)); if (hs) { hs.scrollIntoView({behavior: "auto", block: "start"}); window.scrollBy(0, -60); } }, 300); });
   tsvg.classList.add("litmode");
   $("#kh").textContent = nameOf(id) + " · esc limpa o foco";
 }
