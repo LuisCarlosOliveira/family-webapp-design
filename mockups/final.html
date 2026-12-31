@@ -712,6 +712,7 @@ Luís Carlos Mendes de Oliveira</pre>
 <script>
 "use strict";
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let kinMode = false, kinA = null;
 const $ = s => document.querySelector(s);
 const tsvg = document.getElementById("treesvg");
 const nodesById = {}, edgeList = [];
@@ -1207,7 +1208,6 @@ function runNeedle(edges) {
 }
 
 /* como se ligam */
-let kinMode = false, kinA = null;
 $("#kb").onclick = () => {
   kinMode = !kinMode; kinA = null;
   $("#kb").classList.toggle("on", kinMode);
