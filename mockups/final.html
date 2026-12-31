@@ -737,8 +737,10 @@ const CONTEXT = {
  "I16": "Lavrador caseiro do Pontido. Casou com Maria Exposta (da Roda) em 2 Jan 1862. Pai de Thereza (1868), João (1895), Rosa (1898/1907). Faleceu em 1862? (a confirmar).",
  "I10": "Jornaleiro, Pombeiro/Monte. Casou com Maria Corrêa em 1869. Pai de José Teixeira (1901) e Rosa (1907).",
  "I11": "Tecedeira (governo de casa). Casou com Ignacio Teixeira em 1869. Mãe de José Teixeira (1901).",
- "I4": "Hipótese: pai pode ser Pe. Abílio Leite Sampaio (padrinho em Jugueiros 1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses D.",
- "I5": "Hipótese: pode ser Guilhermina Leite (Jugueiros 1902/1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses B/D.",
+ "I4": "Nascido 15 Fev 1933 em Vila Fria. Filho de José Maria de Oliveira × Guilhermina Leite. Casado com Maria do Rosário Sousa Teixeira. A testar: Assento 15/02/1933 desbloqueia G4 e G5.",
+ "I5": "Nascida 1933. Filha de José Teixeira × Maria da Conceição de Sousa. Casada com Moisés Leite de Oliveira.",
+ "I8": "Hipótese: pai pode ser Pe. Abílio Leite Sampaio (padrinho em Jugueiros 1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses B/D.",
+ "I9": "Hipótese: pode ser Guilhermina Leite (Jugueiros 1902/1909). A testar via Assento 15/02/1933. Ver Caderno → Hipóteses B/D.",
  "I22": "Casamento com Maria de Freitas (11 Abr 1840, Lagares) com dispensa canónica (consanguinidade provável). Avós: Manoel da Costa × Custodia Maria e Manoel Pereira × Thereza de Freitas.",
  "I26": "João Baptista, falecido 3 Ago 1816 (ou 1827). Casado com Anna Maria. Pai de Vicente (1835) e Joanna Maria (1815).",
  "I1": "Probando (tu). Nascido 5 Jul 1991, Portugal. Filho de Carlos Manuel Teixeira de Oliveira × Maria Emília da Silva Mendes.",
@@ -1163,7 +1165,7 @@ function select(id, focus) {
     note;
   insp.classList.add("open");
   insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
-  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); });
+  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); setTimeout(() => { const hs = [...document.querySelectorAll("#caderno h3")].find(h => /Hipóteses/i.test(h.textContent)); if (hs) hs.scrollIntoView({behavior:"smooth",block:"start"}); }, 120); });
   tsvg.classList.add("litmode");
   $("#kh").textContent = nameOf(id) + " · esc limpa o foco";
 }
