@@ -87,6 +87,7 @@ section.on{display:block}
 #arquivo .wrap{display:grid;gap:24px}
 .arq-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
 .arq-top input,.arq-top select{background:var(--papel);border:1px solid var(--tinta-cls);padding:8px 10px;font:inherit;font-size:13px;border-radius:2px;color:var(--tinta)}
+.arq-top select option{background:var(--pagina);color:var(--tinta)}
 ::placeholder{color:var(--tinta-cls)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .fcard{background:var(--papel);padding:12px 16px;min-height:92px;display:flex;flex-direction:column;gap:5px;text-align:left;transition:background .2s ease}
@@ -196,8 +197,8 @@ section.on{display:block}
 .vrow .ev{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:var(--papel);border:1.5px solid var(--bc)}
 .vrow .ev.f{background:var(--fio);border-color:var(--fio)}
 
-.diario{list-style:none;padding:0;margin:0 0 8px;width:100%}
-.diario li{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--fd);font-size:17px;line-height:1.65;align-items:start}
+.diario{list-style:none;padding:0;margin:0 0 8px;width:100%;overflow-wrap:anywhere;word-break:break-word}
+.diario li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--fd);font-size:17px;line-height:1.65;align-items:start;min-width:0}
 .diario li b{font-variant-numeric:tabular-nums;color:var(--fio);font-weight:600;white-space:nowrap;margin-right:6px}
 .diario .estado{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--fio);background:var(--pagina);color:var(--fio);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;width:fit-content}
 .desc{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
@@ -339,7 +340,7 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
     </div>
     <svg id="treesvg" role="tree" aria-label="árvore genealógica" viewBox="0 0 1200 2240"></svg>
   </div>
-  <aside id="insp" aria-live="polite"></aside>
+  <aside id="insp" aria-live="polite" aria-label="inspector de pessoa"></aside>
   <div id="kin" role="status"></div>
 </section>
 
@@ -349,7 +350,7 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
       <h2 style="font-size:30px;margin-bottom:6px">De onde viemos</h2>
       <div class="small" style="margin:0 0 10px">Apêndice vivo II</div>
       <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 18px">Cada círculo é um lugar dos registos; o número é quantas pessoas da família lá nasceram ou viveram.</p>
-      <svg id="mapa" viewBox="0 0 560 470" aria-label="mapa dos lugares"></svg>
+      <svg id="mapa" role="img" viewBox="0 0 560 470" aria-label="mapa dos lugares"></svg>
       <button class="jbtn" id="jbtn">Jornada: dos Lagares a Pombeiro, e a Vila Fria</button>
     </div>
     <aside id="lpan"><div class="small" style="margin-bottom:6px">lugar</div><div id="lbody"><p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia)">toca num lugar do mapa</p></div></aside>
@@ -746,6 +747,8 @@ const CONTEXT = {
  "I1": "Probando (tu). Nascido 5 Jul 1991, Portugal. Filho de Carlos Manuel Teixeira de Oliveira × Maria Emília da Silva Mendes.",
  "I2": "Pai (Carlos Manuel Teixeira de Oliveira). Nascido 1962. Filho de Moisés Leite de Oliveira × Maria do Rosário Sousa Teixeira.",
  "I3": "Mãe (Maria Emília da Silva Mendes). Nascida 1962. Filha de Joaquim Vaz Mendes × Teresa de Jesus da Silva.",
+ "I48": "Paternal 7th great-grandfather (Gen 10). Natural de Margaride [?] (incerto). Documentado via @S13@ (casamento de Manoel da Costa × Custodia Maria, Mai 1801, Lagares).",
+ "I49": "Paternal 7th great-grandmother (Gen 10). Natural de Margaride [?] ou Serzedo [?] (incerto). Documentado via @S13@ e @S14@.",
 };
 const SEX = p => p.sex === "F";
 function genWord(g, sex, teu) {
@@ -769,7 +772,7 @@ const nav = $("#nav");
 VIEWS.forEach(([id, lab]) => { const b = document.createElement("button"); b.textContent = lab; b.dataset.v = id; b.onclick = () => goView(id); nav.appendChild(b); });
 function goView(id) {
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
-  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
+  nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === id); b.setAttribute("aria-current", b.dataset.v === id ? "page" : "false"); });
   history.replaceState(null, "", "?view=" + id);
   clearSel();
   window.scrollTo(0, 0);
@@ -779,6 +782,7 @@ document.querySelectorAll(".porta").forEach(b => b.onclick = () => goView(b.data
 const vq = new URLSearchParams(location.search).get("view");
 if (vq && VIEWS.some(v => v[0] === vq)) goView(vq); else nav.querySelector("button").classList.add("on");
 $("#sala").onclick = () => { const on = document.documentElement.dataset.v === "sala"; document.documentElement.dataset.v = on ? "assento" : "sala"; $("#sala").setAttribute("aria-pressed", String(!on)); $("#sala").textContent = on ? "sala de arquivo" : "voltar ao papel"; rebuildColors(); };
+if (!new URLSearchParams(location.search).get("v") && window.matchMedia("(prefers-color-scheme: dark)").matches) $("#sala").click();
 if (new URLSearchParams(location.search).get("v") === "sala") $("#sala").click();
 
 (function () {
@@ -1016,6 +1020,7 @@ function renderTree() {
     un.style.cursor = "pointer";
     un.setAttribute("tabindex","0");
     un.setAttribute("role","button");
+    un.setAttribute("aria-label", nameOf(f.husb) + " e " + nameOf(f.wife) + " — família");
     un.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openUnion(f.id); } });
     tsvg.appendChild(un);
     [f.husb, f.wife].forEach(id => {
@@ -1317,7 +1322,7 @@ function renderVidas() {
   const rows = DATA.individuals.slice().sort((a, b) => estYear(a.id) - estYear(b.id));
   rows.forEach(p => {
     const [bs, ds] = String(yearsOf(p.id)).split("–");
-    const b = +bs || null, d = +ds || null;
+    const b = +String(bs).replace(/\\D/g, "") || null, d = +String(ds).replace(/\\D/g, "") || null;
     const realB = (p.events || []).some(ev => ev.tag === "BIRT" && yearOf(ev.date));
     const realD = (p.events || []).some(ev => ev.tag === "DEAT" && yearOf(ev.date));
     const est = !realB;
@@ -1326,9 +1331,10 @@ function renderVidas() {
     row.className = "vrow"; row.tabIndex = 0; row.setAttribute("role", "button"); row.setAttribute("aria-label", nameOf(p.id));
     row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); } });
     const bc = branchColor(p.id);
-    const end = Math.min(T1, d || (b ? b + 62 : (+bs || 1900) + 62));
+    const eb = b || estYear(p.id);
+    const end = Math.min(T1, d || (eb + 62));
     row.innerHTML = "<span class='vn'>" + firstOf(p.id) + " <span style='color:var(--tinta-cls)'>" + nameOf(p.id).replace(firstOf(p.id), "").trim().slice(0, 22) + "</span></span><span class='vbar'>" +
-      "<span class='b " + (est ? "est" : "sol") + "' style='left:" + x(b || +bs) + "%;width:" + Math.max(1, x(end) - x(b || +bs)) + "%;--bc:" + bc + "'></span>" +
+      "<span class='b " + (est ? "est" : "sol") + "' style='left:" + x(eb) + "%;width:" + Math.max(1, x(end) - x(eb)) + "%;--bc:" + bc + "'></span>" +
       (realD ? "<span class='ev f' style='left:calc(" + x(d) + "% - 3px)' title='óbito'></span>" : "") + "</span>";
     row.onclick = () => { goView("arvore"); setTimeout(() => { maxGenShown = Math.max(maxGenShown, (p.generation || 1) + 1); renderTree(); select(p.id); }, 60); };
     vl.appendChild(row);
@@ -1350,6 +1356,7 @@ document.querySelectorAll(".evgrid a").forEach(a => {
   a.addEventListener("click", e => {
     e.preventDefault();
     $("#lbimg").src = a.getAttribute("href");
+    $("#lbimg").alt = "captura da sessão de pesquisa — " + (a.getAttribute("href").split("/").pop() || "");
     $("#lbcap").textContent = "captura da sessão de pesquisa · DigitArq · 30/12 · Esc para fechar";
     _lastFocus = document.activeElement; $("#lb").classList.add("open");
     $("#lb").setAttribute("aria-hidden", "false");
