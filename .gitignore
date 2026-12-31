@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenCode / agent artifacts
+.playwright-mcp/
+*.png.tmp
+
+# Audit artifacts and research (not part of the published site)
+qa/
+research/
+pins/

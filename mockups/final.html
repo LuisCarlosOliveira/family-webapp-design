@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="pt" data-v="assento">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fólio de Família — Oliveira &amp; Mendes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%238A3A32' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%238A3A32' stroke-width='1.5'/%3E%3Crect x='15' y='1' width='2' height='7' fill='%238A3A32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Karla:wght@400;500;600;700&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --papel:#F5EFE4; --pagina:#E7DBC8; --tinta:#2B2520; --sepia:#6F4F37;
+  --musgo:#56634A; --fio:#8A3A32; --azul:#3F5D73; --ocre:#A07030;
+  --tinta-cls:rgba(43,37,32,.72); --line:rgba(43,37,32,.16);
+  --band:76px; --unit:58px;
+  --fd:"Newsreader", Georgia, serif; --fu:"Karla", "Helvetica Neue", sans-serif;
+  --fs:"Petit Formal Script", cursive;
+}
+[data-v="sala"]{
+  color-scheme:dark;
+  --papel:#0B0E0D; --pagina:#161B19; --tinta:#EAE7DD; --sepia:#B89A6A;
+  --musgo:#7A8A6B; --fio:#C4A15A; --azul:#C4A15A; --ocre:#D4A85A;
+  --tinta-cls:rgba(234,231,221,.62); --line:rgba(234,231,221,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--papel);color:var(--tinta);font-family:var(--fu);font-size:16px;line-height:1.55;scroll-behavior:smooth}
+body.pinned{overflow:hidden}
+a{color:var(--azul);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:8px 12px;min-height:24px}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0}
+.reduced *{transition:none !important;animation:none !important}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--pagina);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 16px;z-index:50}
+.topbar .brand{font-family:var(--fd);font-size:19px;letter-spacing:-.02em;margin-right:12px;white-space:nowrap}
+.topbar nav{display:flex;gap:2px;overflow-x:auto}
+.topbar nav button{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-cls)}
+.topbar nav button.on{color:var(--tinta);border-bottom:2px solid var(--fio)}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.topbar .right button{font-size:12px;border:1px solid var(--line);border-radius:2px}
+main{padding-top:52px}
+section{display:none;min-height:0}
+section.on{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:40px 24px}
+.small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-cls)}
+
+#capa{position:relative}
+.capa-in{max-width:720px;margin:0 auto;padding:8vh 24px 6vh}
+.capa-in .small{margin-bottom:18px}
+.capa-in h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.025em}
+.capa-in h1 em{font-style:normal;color:var(--fio)}
+.capa-sub{font-family:var(--fd);font-style:italic;color:var(--sepia);margin:14px 0 34px;font-size:20px}
+.contagens{display:flex;gap:34px;flex-wrap:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:26px}
+.contagens div{font-family:var(--fd)}
+.contagens b{display:block;font-size:34px;font-weight:400;font-variant-numeric:tabular-nums}
+.contagens span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-cls)}
+.filetes{margin:34px 0;user-select:none}
+#filetes .filete{display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease}
+.filete.lit{opacity:1;transform:none}
+.filete .gl{font-size:12.5px;color:var(--tinta-cls);width:44px;text-align:right;letter-spacing:.08em}
+.filete .ln{flex:1;height:1px;background:var(--line)}
+.filete .yrs{font-size:12.5px;color:var(--tinta-cls)}
+.portas{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.porta{border:1px solid var(--tinta);padding:14px 22px;font-size:14px;letter-spacing:.04em;display:flex;flex-direction:column;gap:4px;transition:background .25s ease,color .25s ease}
+.porta strong{font-family:var(--fd);font-size:18px;font-weight:400}
+.porta:hover,.porta:focus-visible{background:var(--tinta);color:var(--papel)}
+
+#historia .wrap{display:grid;grid-template-columns:220px 1fr;gap:24px}
+.toc{position:sticky;top:76px;align-self:start;font-size:13px}
+.toc .small{margin-bottom:10px}
+.toc a{display:block;padding:6px 0;color:var(--tinta-cls);border-left:2px solid transparent;padding-left:12px}
+.toc a.on{color:var(--tinta);border-color:var(--fio)}
+.toc .onde{margin-top:18px;font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px}
+.cap{margin-bottom:72px;max-width:640px}
+.cap h2{font-size:32px;margin-bottom:6px}
+.cap .lede{font-family:var(--fd);font-style:italic;color:var(--sepia);margin:0 0 22px;font-size:17px;line-height:1.6}
+.cap p{margin:0 0 16px}
+.cap p .assento{color:var(--sepia);font-variant-numeric:tabular-nums}
+.ancora{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--sepia);border-radius:2px;padding:5px 12px;font-size:13px;margin:6px 0;transition:background .25s ease,color .25s ease}
+.ancora:hover,.ancora:focus-visible{background:var(--sepia);color:var(--papel)}
+.ancora .fh{font-family:var(--fd);font-style:italic}
+
+#arquivo .wrap{display:grid;gap:24px}
+.arq-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.arq-top input,.arq-top select{background:var(--papel);border:1px solid var(--tinta-cls);padding:8px 10px;font:inherit;font-size:13px;border-radius:2px;color:var(--tinta)}
+::placeholder{color:var(--tinta-cls)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fcard{background:var(--papel);padding:12px 16px;min-height:92px;display:flex;flex-direction:column;gap:5px;text-align:left;transition:background .2s ease}
+.fcard:hover{background:var(--pagina)}
+.fcard .cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fio);font-weight:600}
+.fcard .tt{font-family:var(--fd);font-size:17px;line-height:1.3}
+.fcard .cota{font-size:12.5px;color:var(--sepia);font-variant-numeric:tabular-nums;margin-top:auto}
+
+#folio{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--pagina);border-left:1px solid var(--line);z-index:80;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}
+#folio.open{transform:none}
+.fo-head{padding:18px 96px 10px 22px;border-bottom:1px solid var(--line);position:relative}
+.fo-head .addr{font-size:12px;letter-spacing:.05em;color:var(--sepia);font-variant-numeric:tabular-nums}
+.fo-head .tt{font-family:var(--fd);font-size:19px;margin-top:4px}
+.fo-close{position:absolute;top:10px;right:10px;font-size:12px;border:1px solid var(--line);border-radius:2px}
+.fo-tabs{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line)}
+.fo-tabs button{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-cls);border-bottom:2px solid transparent}
+.fo-tabs button.on{color:var(--tinta);border-color:var(--fio)}
+.fo-body{padding:20px 22px;overflow-y:auto;overflow-x:hidden;font-size:14px;overflow-wrap:anywhere;word-break:break-word}
+.fo-body .unc{border-bottom:1px dotted var(--sepia);font-style:italic}
+.fo-body .sig{font-family:var(--fs);font-size:19px;color:var(--sepia)}
+.nmchip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border:1px solid var(--line);border-radius:2px;font-size:13px;cursor:pointer}
+.nmchip:hover{border-color:var(--fio)}
+.cita{border:1px solid var(--line);padding:12px 14px;margin-bottom:12px}
+.cita b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--tinta-cls);margin-bottom:6px}
+.copy{border:1px solid var(--sepia);border-radius:2px;padding:6px 12px;font-size:12px;margin-top:6px}
+.copy:hover{background:var(--sepia);color:var(--papel)}
+
+#arvore .wrap{display:grid;gap:24px;max-width:1240px;margin:0 auto;padding:40px 24px}
+.tr-top{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.tr-top .hint{font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px}
+.kbtn{border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-size:13px;letter-spacing:.04em}
+.kbtn.on{background:var(--fio);color:var(--papel);border-color:var(--fio)}
+#treesvg{width:100%;height:auto;display:block;touch-action:none;background:var(--papel);border:none;overflow:hidden}
+.edge{stroke:var(--sepia);stroke-width:1.25;fill:none;opacity:.55}
+.edge.lit{stroke:var(--fio);stroke-width:2.5;opacity:1}
+.edge.dim{opacity:.18;transition:opacity .5s ease}
+.marriage{fill:none;stroke:var(--sepia);stroke-width:1;opacity:.7}
+.marriage.lit{stroke:var(--fio)}
+.union{fill:var(--sepia);stroke:var(--papel);stroke-width:2}
+.union.lit{fill:var(--fio)}
+.bus{stroke:var(--sepia);stroke-width:1.25;fill:none;opacity:.55}
+.bus.lit{stroke:var(--fio);stroke-width:2.5;opacity:1}
+.bus.dim{opacity:.18;transition:opacity .5s ease}
+.bandlab{font-size:20px;fill:var(--tinta-cls);letter-spacing:.12em;text-transform:uppercase}
+.bandyr{font-size:11px;fill:var(--tinta-cls)}
+.node{cursor:pointer}
+.node .cardrect{fill:var(--pagina);stroke:var(--sepia);stroke-width:1.25}
+.node .cardrect.litc{stroke:var(--fio);stroke-width:2}
+.node .filete{fill:var(--fio);opacity:.7}
+.node .cardname{font-family:var(--fd);font-size:20px;fill:var(--tinta)}
+.node .cardyears{font-family:var(--fu);font-size:18px;fill:var(--sepia)}
+.node .cardplace{font-family:var(--fu);font-size:17px;fill:var(--tinta-cls)}
+.node .dim .cardrect{opacity:.45}
+.node .dim .cardname,.node .dim .cardyears,.node .dim .cardplace{display:none}
+.litmode .node.dim .cardyears,.litmode .node.dim .cardplace,.litmode .node.dim .cardname{display:none}
+.litmode .node.dim .cardrect{opacity:.45}
+.litmode .edge.dim{opacity:.12}
+.litmode .bandlab,.litmode .bandyr{display:none}
+.expandbtn{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--azul);cursor:pointer;border:1px solid var(--line);border-radius:2px;padding:6px 12px}
+#insp{position:fixed;right:40px;top:210px;max-width:280px;background:var(--pagina);border:1px solid var(--line);padding:14px 16px;z-index:60;display:none}
+#insp.open{display:block}
+#insp .rl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fio)}
+#insp .nm2{font-family:var(--fd);font-size:18px;margin:2px 0}
+#insp .dt{font-size:12.5px;color:var(--tinta-cls)}
+#insp .src button{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:2px;margin:2px 4px 0 0}
+#kin{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--pagina);border:1px solid var(--fio);padding:10px 18px;font-family:var(--fd);font-style:italic;font-size:16px;z-index:70;display:none}
+#kin.open{display:block}
+
+#lugares .wrap{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+#mapa{width:100%;height:auto}
+.mplace{cursor:pointer}
+.mplace .disc{fill:var(--pagina);stroke:var(--sepia);stroke-width:1.5}
+.mplace .discfill{fill:var(--sepia);opacity:.12}
+.mplace .mlab{font-size:12px;fill:var(--tinta);text-anchor:middle;font-family:var(--fu)}
+.mplace .mnum{font-size:10px;fill:var(--sepia);text-anchor:middle;font-weight:700;font-family:var(--fu)}
+.mplace:hover .disc,.mplace.sel .disc{stroke:var(--fio)}
+.roda .disc{stroke:var(--fio)}
+.roda .discfill{fill:var(--fio);opacity:.1}
+.jbtn{border:1px solid var(--tinta);border-radius:2px;padding:8px 14px;font-size:13px;margin-top:10px}
+#lpan{position:sticky;top:76px}
+#lpan .lp-t{font-family:var(--fd);font-size:20px}
+#lpan ul{margin:10px 0;padding:0 0 0 18px;font-size:13px}
+#lpan li{margin:3px 0}
+#lpan .nar{font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:10px 0}
+#lpan .src button{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:2px;margin:2px 4px 0 0}
+
+.vaxis{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:11px;color:var(--tinta-cls);font-variant-numeric:tabular-nums;margin-bottom:18px}
+.vaxis .va-spacer{grid-column:1}
+.vaxis .va-track{grid-column:2;display:flex;justify-content:space-between}
+.vrow{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:2px 0;cursor:pointer}
+.vrow:hover .vn{color:var(--fio)}
+.vrow .vn{font-size:12.5px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .vbar{position:relative;height:12px}
+.vrow .b{position:absolute;top:4px;height:4px;border-radius:2px}
+.vrow .b.est{background:repeating-linear-gradient(90deg,var(--bc) 0 5px,transparent 5px 9px);opacity:.5}
+.vrow .b.sol{background:var(--bc)}
+.vrow .ev{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:var(--papel);border:1.5px solid var(--bc)}
+.vrow .ev.f{background:var(--fio);border-color:var(--fio)}
+
+.diario{list-style:none;padding:0;margin:0 0 8px;width:100%}
+.diario li{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--fd);font-size:17px;line-height:1.65;align-items:start}
+.diario li b{font-variant-numeric:tabular-nums;color:var(--fio);font-weight:600;white-space:nowrap}
+.diario .estado{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--fio);background:var(--pagina);color:var(--fio);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;width:fit-content}
+.desc{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
+.desc th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-cls);border-bottom:1px solid var(--line);padding:6px 8px}
+.desc td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.desc .cota{font-variant-numeric:tabular-nums;color:var(--sepia);white-space:nowrap}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.evgrid a{display:block;background:var(--papel)}
+.evgrid img{width:100%;display:block;opacity:.92;transition:opacity .2s ease}
+.evgrid a:hover img,.evgrid a:focus-visible img{opacity:1}
+.lb{position:fixed;inset:0;background:rgba(11,14,13,.9);z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:96vw;max-height:80vh;border:1px solid rgba(234,231,221,.25);background:#0B0E0D}
+.lb .cap{color:#EAE7DD;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lb .x{position:absolute;top:16px;right:20px;color:#EAE7DD;font-size:13px;border:1px solid rgba(234,231,221,.35);padding:6px 12px}
+footer{border-top:1px solid var(--line);padding:26px 24px;font-size:12px;color:var(--tinta-cls);display:flex;gap:18px;flex-wrap:wrap}
+footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+@media (max-width:900px){
+  #historia .wrap{grid-template-columns:1fr}
+  .toc{position:static;display:flex;gap:14px;flex-wrap:wrap}
+  .toc a{border-left:none;padding:0}
+  #lugares .wrap{grid-template-columns:1fr}
+  #lpan{position:static}
+}
+@media (max-width:640px){
+  .contagens{flex-wrap:wrap;gap:18px}
+  .contagens div{min-width:40%}
+  .diario li{grid-template-columns:1fr;gap:4px}
+  .topbar{flex-wrap:wrap;height:auto;padding:6px 12px;gap:4px}
+  .topbar nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar .right{margin-left:0}
+  .topbar .right button{white-space:nowrap}
+  .topbar .brand{font-size:16px}
+  .fo-head{padding-right:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  html,body{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">Fólio de Família</span>
+  <nav id="nav"></nav>
+  <span class="right"><button id="sala" aria-pressed="false">sala de arquivo</button></span>
+</div>
+<main>
+
+<section id="capa" class="on" aria-label="capa">
+  <div class="capa-in">
+    <div class="small">Oliveira &amp; Mendes · Minho e Valongo · 1801–2026</div>
+    <h1>Livro de assentos<br>de uma <em>família</em></h1>
+    <p class="capa-sub">Cada nome conduz a um fólio com endereço real; cada capítulo só avança ancorado na prova.</p>
+    <div class="contagens" role="list">
+      <div role="listitem"><b data-n="57">0</b><span>pessoas</span></div>
+      <div role="listitem"><b data-n="10">0</b><span>gerações</span></div>
+      <div role="listitem"><b data-n="25">0</b><span>famílias</span></div>
+      <div role="listitem"><b data-n="17">0</b><span>fontes primárias</span></div>
+    </div>
+    <div class="filetes" id="filetes" aria-hidden="true"></div>
+    <div class="portas">
+      <button class="porta" data-go="historia"><span class="small">ler</span><strong>A história</strong></button>
+      <button class="porta" data-go="arquivo"><span class="small">abrir</span><strong>O arquivo</strong></button>
+      <button class="porta" data-go="arvore"><span class="small">ver</span><strong>A árvore</strong></button>
+    </div>
+  </div>
+</section>
+
+<section id="historia" aria-label="história">
+  <div class="wrap">
+    <aside class="toc">
+      <div class="small">Índice</div>
+      <a href="#c1" data-cap="c1">I · A Roda</a>
+      <a href="#c2" data-cap="c2">II · Lagares, 1801</a>
+      <a href="#c3" data-cap="c3">III · O sépia e o tear</a>
+      <div class="onde" id="onde">—</div>
+    </aside>
+    <div class="caps">
+      <article class="cap" id="c1">
+        <h2>A Roda</h2>
+        <div class="small" style="margin:4px 0 8px">Capítulo I · Pontido, Pombeiro</div>
+        <p class="lede">Toda a família desce, por um dos lados, de uma porta que girava.</p>
+        <p>A <span class="assento">18 de Junho de 1868</span>, no lugar do Pontido, freguesia de Santa Maria de Pombeiro, nasce Thereza, filha legítima de João Correia, lavrador caseiro, e de Maria Exposta. O pároco escreve o assento <span class="assento">n.º 19</span> no livro de baptismos de 1861–1882.</p>
+        <p>A mãe não tinha apelido para dar. No registo, lê-se: «Maria Exposta, <em>da Roda de Guimarães, governo de caza</em>». A Roda dos Expostos era a porta giratória da Santa Casa: deixava-se lá uma criança de noite, e de manhã a Roda levava-a para dentro. Quem a levou, e porquê, o arquivo não diz.</p>
+        <p>O assento é hoje o documento central desta linha: <button class="ancora" data-folio="S12"><span class="fh">PFLG15/001/0012</span> fl. 77–77v · assento n.º 19 <span aria-hidden="true">↗</span></button></p>
+        <p>Os padrinhos chamaram-se Joze Correia e Thereza da Cunha. E o mesmo fólio revela o que faltava para subir mais um degrau: os avós paternos de Thereza, <strong>Francisco Correia e Rosa Maria</strong>, moradores do Pontido. A sétima geração, desbloqueada por um baptismo.</p>
+        <p>Maria Exposta casou com João Correia e criou filhos no Pontido. A irmã mais nova, Thereza, ficou por lá a vida inteira: faleceu a 16 de Junho de 1940 em Pombeiro, dois dias antes de fazer 72 anos. O averbamento do óbito está riscado à margem do mesmo assento que a registou ao nascer.</p>
+      </article>
+      <article class="cap" id="c2">
+        <h2>Lagares, 1801</h2>
+        <div class="small" style="margin:4px 0 8px">Capítulo II · São Veríssimo de Lagares</div>
+        <p class="lede">No reinado de D. Maria I, um casamento que ainda hoje se lê folha a folha.</p>
+        <p>Em Maio de <span class="assento">1801</span>, Manoel da Costa casa com Custodia Maria na freguesia de São Veríssimo de Lagares. O vigário escreve mal o dia (lê-se «9» ou «11»), mas escreve os pais: <strong>Luis da Costa e Maria [Lopes?]</strong>, ele de Lagares, ela filha de Manoel Lopes [?] e de Tereza [Lopes?].</p>
+        <p>O mesmo assento abre a décima geração: os <em>octavós</em>, gente do século XVIII. João da Costa e Roselia de A[zevedo?], de Margaride; João Pereira Diniz e Maria Moreira; Manoel Teixeira, da Eira, e [Justina?] de Amorim, de Lamas, Torrados. <button class="ancora" data-folio="S13"><span class="fh">PFLG08/002/0003</span> fl. 71v · Maio 1801 <span aria-hidden="true">↗</span></button></p>
+        <p>Desta linha desce Rosa da Costa, nascida em 1841 na Fonte Velha, que em 1860 casa em Pombeiro com Vicente, e atravessa com ele o século: do Monte de Pombeiro à Rapozeira e à Deveza, em Vila Fria, onde os netos já nascem republicanos.</p>
+      </article>
+      <article class="cap" id="c3">
+        <h2>O sépia e o tear</h2>
+        <div class="small" style="margin:4px 0 8px">Capítulo III · Arregaça, Monte, Rapozeira</div>
+        <p class="lede">Jornaleiros e tecedeiras: os ofícios que os assentos trataram por baixo.</p>
+        <p>Vicente nasce em <span class="assento">1835</span> no Monte da Arregaça; o pároco escreve o nome do pai de duas maneiras, Ancelmo Antonio e Ancello Teixeira, e é assim que o guardamos. Trinta e quatro anos depois, no mesmo Monte, nasce Ignacio, filho de Vicente e de Rosa. <button class="ancora" data-folio="S3"><span class="fh">PFLG15/001/0012</span> fl. 87v · assento n.º 18 <span aria-hidden="true">↗</span></button></p>
+        <p>Ignacio é <em>jornaleiro</em>: aluga os braços ao dia. Maria Corrêa, sua mulher, é <em>tecedeira</em>: senta-se ao tear e transforma linho em pano. Os assentos repetem os dois ofícios de 1869 a 1907, de livro em livro, como um refrão.</p>
+        <p>É também no sépia destes registos que a família começa a ter rosto: fotografias de filhos e netos, tomadas de mortos que já não conhecemos, guardadas nas páginas dos livros que agora folheamos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="arquivo" aria-label="arquivo">
+  <div class="wrap">
+    <h2 style="font-size:30px;margin-bottom:6px">Cada fólio é um endereço</h2>
+    <div class="small" style="margin:0 0 14px" id="arqcount">O arquivo</div>
+    <div class="arq-top">
+      <input id="fq" type="search" placeholder="pesquisar nome, cota, freguesia" aria-label="pesquisar">
+      <select id="fl" aria-label="freguesia"><option value="">freguesia</option></select>
+      <select id="ft" aria-label="tipo"><option value="">tipo</option></select>
+      <select id="fs" aria-label="século"><option value="">século</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="arvore" aria-label="árvore">
+  <div class="wrap">
+    <h2 style="font-size:30px;margin-bottom:6px">A árvore, dez gerações</h2>
+    <div class="small" style="margin:0 0 10px">Apêndice vivo I</div>
+    <div class="tr-top">
+      <button class="kbtn" id="kb" aria-pressed="false">Como se ligam?</button>
+      <span class="hint" id="kh">seleciona uma pessoa para acender a linhagem</span>
+      <button class="expandbtn" id="ebtn" aria-pressed="false"></button>
+    </div>
+    <svg id="treesvg" role="tree" aria-label="árvore genealógica" viewBox="0 0 1200 2240"></svg>
+  </div>
+  <aside id="insp" aria-live="polite"></aside>
+  <div id="kin" role="status"></div>
+</section>
+
+<section id="lugares" aria-label="lugares">
+  <div class="wrap">
+    <div>
+      <h2 style="font-size:30px;margin-bottom:6px">De onde viemos</h2>
+      <div class="small" style="margin:0 0 10px">Apêndice vivo II</div>
+      <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 18px">Cada círculo é um lugar dos registos; o número é quantas pessoas da família lá nasceram ou viveram.</p>
+      <svg id="mapa" viewBox="0 0 560 470" aria-label="mapa dos lugares"></svg>
+      <button class="jbtn" id="jbtn">Jornada: dos Lagares a Pombeiro, e a Vila Fria</button>
+    </div>
+    <aside id="lpan"><div class="small" style="margin-bottom:6px">lugar</div><div id="lbody"><p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia)">toca num lugar do mapa</p></div></aside>
+  </div>
+</section>
+
+<section id="vidas" aria-label="vidas">
+  <div class="wrap">
+    <h2 style="font-size:30px;margin-bottom:6px">Vidas em paralelo</h2>
+    <div class="small" style="margin:0 0 10px">Apêndice vivo III</div>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 22px">1801 a 2026. Barra sólida: datas documentadas; barra tracejada: estimativa declarada.</p>
+    <div class="vaxis"><div class="va-spacer"></div><div class="va-track"><span>1801</span><span>1850</span><span>1900</span><span>1950</span><span>2000</span><span>2026</span></div></div>
+    <div id="vlist"></div>
+  </div>
+</section>
+
+<section id="caderno" aria-label="caderno de investigação">
+  <div class="wrap" style="max-width:none">
+    <h2 style="font-size:30px;margin-bottom:6px">Caderno de investigação</h2>
+    <div class="small" style="margin:0 0 18px">Apêndice vivo · como se sabe, o que se rejeitou, o que falta</div>
+
+    <h3 style="font-size:20px;margin:14px 0 6px">Novos achados · o que ficou documentado</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Doze documentos que, lidos na imagem, mudaram a árvore.</p>
+    <ul class="diario">
+      <li><b>29 dez</b>batismo de José Teixeira (20 Jun 1901, Vila Fria, fl. 2–2v, n.º 5): pais Ignacio Teixeira × Maria Corrêa (Pombeiro); casou 14 Set 1925 com Maria da Conceição de Sousa; faleceu 22 Out 1958. <span class="estado">documentado</span></li>
+      <li><b>29 dez</b>batismo de Ignacio Teixeira (9 Jul 1869, Pombeiro, fl. 87v, n.º 18): pais Vicente Teixeira × Roza da Costa (Lagares); avós Anselmo Teixeira × Joanna Maria e Francisco da Costa × Maria de Jesus. <span class="estado">documentado</span></li>
+      <li><b>29 dez</b>batismo de Rosa (8 Jul 1907, Deveza, Vila Fria, fl. 2v, n.º 4): irmã de José Teixeira; confirma pais e G6; «pobres». <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>casamento de Vicente Teixeira × Roza da Costa (24 Out 1860, Pombeiro, img 5/62, n.º 5): corrige OCR do FamilySearch («1806», «Rodriguez»); avós em Travanca, Pombeiro e Lagares. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo de Roza (27 Abr 1841, Lagares, img 72/142): pais Manoel da Costa × Custodia Maria; avós maternos Manoel Pereira × Thereza Maria. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo de Thereza (18 Jun 1868, Pontido, fl. 77–77v, n.º 19): G7 Corrêa desbloqueada; mãe «Maria Exposta, da Roda de Guimarães»; avós paternos Francisco Correia × Rosa Maria; faleceu 16 Jun 1940. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo de Vicente (23 Mai 1835, Pombeiro, fl. 45): confirma Travanca (PAMT36); João Baptista já falecido; padrinhos de Vila Fria. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>casamento de Francisco da Costa × Maria de Freitas [Pereira] (11 Abr 1840, Lagares, fl. 98v): dispensa canónica; resolve Maria Pereira / de Freitas. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>casamentos de Lagares (Mai 1801 e 29 Jan 1810, fl. 71v e 80v): G9 e G10 — oito heptavós e oito octavós do séc. XVIII; ligações a São Tiago de Figueiró, Torrados e Margaride. <span class="estado">documentados</span></li>
+      <li><b>30 dez</b>batismo de João Correia (28 Mar 1818, Pombeiro, fl. 152v): corrige «Candida» → Custodia Maria (viva, madrinha); gémeos Anna e Bento (17 Set 1825, Fontemoura). <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo de João Teixeira (24 Fev 1895, Pombeiro, fl. 2v, n.º 6): irmão mais velho de José Teixeira; casou 21 Dez 1919 (Regilde, Emília Ferreira, Vila Fria); faleceu 6 Out 1948 (Torres Vedras). <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo de Pe. Abílio Leite Sampaio (1 Fev 1881, Jugueiros, fl. 109v, n.º 5): confirmado óbito na Barca, Maia (10 Jun 1953, reg. 274); irmão de Albina/Guilhermina (1889). <span class="estado">hipótese</span></li>
+    </ul>
+
+    <h3 style="font-size:20px;margin:14px 0 6px">Diário · os marcos da investigação</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Cada linha: pergunta, onde, nível de prova, resultado, próximo passo.</p>
+    <ul class="diario">
+      <li><b>29 dez</b>batismo Vila Fria 1910 (OCR img 84): fl. 3, n.º 5 — colisão OCR (José Machado × Josepha Teixeira); descartar. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>batismo Vila Fria 1907 (OCR img 45): padrinhos José Maria &amp; Guilhermina Leite (solteiros); sem filhos/pais alvo. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>batismo Vila Fria 1906 (OCR img 41): fl. 10, n.º 19 — António Leite casou 1943 com Maria da Conceição de Sousa (Serzedo); descartado. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>batismo Vila Fria 1901 (José Teixeira): fl. 2–2v, n.º 5 — documentado; pais Ignacio × Maria Corrêa. <span class="estado">documentado</span></li>
+      <li><b>29 dez</b>batismo Vila Fria 1905 (OCR img 24): 0 correspondências; encerrar 1905. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>Jugueiros 1902/1903/1907/1908/1909: 4 candidatos descartados (Eufrasia Teixeira Leite; Bernardino da Silva; António Carreira). <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>Macieira da Lixa &amp; Margaride 1906: 0 correspondências. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>GeneaPT: 0 registos indexados em Vila Fria (113 livros), Tabuadelo (19) e Guimarães (2.194). <span class="estado">catálogo</span></li>
+      <li><b>29 dez</b>obituário arquivo.pt: provável Joaquim Vaz Mendes (18 Jun 1933 – 5 Nov 2018, Tabuadelo), pais José Mendes × Ana da Conceição. <span class="estado">registo</span></li>
+      <li><b>29 dez</b>passaportes Porto (GCPRT): 0 nominais; lote unindexed Felgueiras 1947. <span class="estado">catálogo</span></li>
+      <li><b>29 dez</b>passaportes Braga (GCBRG): 0 alvos em Vila Fria/Tabuadelo. <span class="estado">registo</span></li>
+      <li><b>29 dez</b>casamentos Pombeiro 1872–1901: 0 correspondências Ignacio × Maria Corrêa. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>batismos Vila Fria 1885–1895: 0 correspondências Couple A. <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>casamentos Vila Fria 1890–1899 + batismos 1880–1884, 1896–1900: 0 alvos; bónus 1898 n.º 9 (Rosa, irmã de @I10@). <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>FamilySearch Full-Text: Ignacio 9 Jul 1869 Pombeiro confirmado; Vila Fria 1907 img 4; Tabuadelo/Pentieiros sem livros no FS. <span class="estado">registo</span></li>
+      <li><b>29 dez</b>verificação Ignacio Teixeira (9 Jul 1869, Pombeiro): fl. 87v, n.º 18 — documentado; G7. <span class="estado">documentado</span></li>
+      <li><b>29 dez</b>verificação Vila Fria 1907 (img 4/10): fl. 2v, n.º 4 — Rosa documentada. <span class="estado">documentado</span></li>
+      <li><b>29 dez</b>verificação Campanhã 1895 (João Teixeira): PPRT03; 0 alvos. <span class="estado">catálogo</span></li>
+      <li><b>29 dez</b>casamento Vicente × Roza (Pombeiro) + batismos Lagares/Pombeiro: interrompido por quota. <span class="estado">bloqueado</span></li>
+      <li><b>29 dez</b>tradição oral padre na Maia + São Paio de Vizela: hipótese Pe. Abílio Leite Sampaio. <span class="estado">hipótese</span></li>
+      <li><b>30 dez</b>rascunho email AMAP: criado (não enviado). <span class="estado">informação</span></li>
+      <li><b>30 dez</b>casamento Vicente × Roza (24 Out 1860, Pombeiro): fl. 8v–9, n.º 5 — documentado; G8. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo Roza (27 Abr 1841, Lagares): fl. 71v — documentado. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo João Teixeira (24 Fev 1895, Pombeiro): fl. 2v, n.º 6 — documentado. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismo Pe. Abílio (1 Fev 1881, Jugueiros): fl. 109v, n.º 5 — confirmado. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>Vila Fria 1875–1879 + códigos Lagares/S. Paio: 0 alvos Couple A. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>casamento Francisco × Maria (11 Abr 1840, Lagares): fl. 98v — documentado. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>irmãos de Joanna Maria (1816, 1827, Pombeiro): documentado; Anna Maria Branca. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>São Paio de Vizela (PGMR61) + 5 freguesias vizinhas: 0 correspondências Couple A. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>Corrêa (Pontido, Pombeiro) e Travanca (PAMT36): 3 irmãos de Maria Corrêa em Pontido. <span class="estado">registo</span></li>
+      <li><b>30 dez</b>Tabuadelo/Pentieiros/Polvoreira/Conde: 0 novos registos José Francisco × Maria Vaz. <span class="estado">catálogo</span></li>
+      <li><b>30 dez</b>batismo Thereza (18 Jun 1868, Pontido): fl. 77–77v, n.º 19 — documentado; G7 Corrêa. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>casamentos Lagares (Mai 1801, 29 Jan 1810): fl. 71v e 80v — documentados; G9 &amp; G10. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>gémeos Anna e Bento (17 Set 1825, Fontemoura): documentado; Fontemoura até 1825. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>batismos Travanca 1799/1806/1808 + casamentos 1780–1782: 2 casais em Mai 1799 (Fontainhas vs Moreira). <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>batismos PAMT32 1783–1795: provável Lugar da Pereira; 0 Manoel. <span class="estado">provável</span></li>
+      <li><b>30 dez</b>batismos Travanca 1785–1793 e 1805–1806: 0 Anselmo. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>Anna Joaquina (1826–1842): 0 correspondências. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>casamentos Polvoreira 1887–early 1900: 0 para José Francisco × Maria Vaz. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>6 paróquias urbanas Guimarães (22–30 Abr 1840): 0 hits Maria Exposta. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>CAE e sócios de Joaquim Vaz Mendes &amp; Irmão, Lda. (501638458): CAE 02200 (exploração florestal) = «vendia cavacos» (provável). <span class="estado">informação</span></li>
+      <li><b>30 dez</b>Maria (4 Mai 1840) em EXPOSTOS: bilhete «Chama-se Maria, vai baptizada, leva signal de lanzinha verde»; sem 22 Abr/Serzedo. <span class="estado">hipótese</span></li>
+      <li><b>30 dez</b>casamentos Conde 1884–1898: 0 José Francisco × Maria Vaz. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>2.ª testemunha confirma Maria Teixeira (1779 e 1788); 0 Manoel. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>varredura Anselmo (Mar 1778–Mar 1785): 0; 3.º casal distinto. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>lista de atos NIPC 501638458: 3 atos (Proc. n.º 150/2008). <span class="estado">registo</span></li>
+      <li><b>30 dez</b>email AMAP enviado (08:52 UTC) para arquivo.municipal@cm-guimaraes.pt; sem resposta. <span class="estado">informação</span></li>
+      <li><b>29 dez</b>siteSearch=digitarq.arquivos.pt: 0 resultados nas 6 pesquisas exatas. <span class="estado">nada</span></li>
+      <li><b>29 dez</b>verificação José Mendes × Ana da Conceição (AMAP 22/03/1921 n.º 54): Ana (1898–1970, Tabuadelo) filha de José Francisco × Maria Vaz; filho José Mendes (1921–1993, Pentieiros). <span class="estado">imagem</span></li>
+      <li><b>29 dez</b>pesquisa pais de Teresa de Jesus da Silva (n. 1936): 0 correspondências diretas (nascimentos AMAP terminam em 1921). <span class="estado">catálogo</span></li>
+      <li><b>30 dez</b>batismo de Vicente (23 Mai 1835, Pombeiro): fl. 45 — documentado; confirma Travanca (PAMT36); padrinhos de Vila Fria. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>varreduras Emília 1876 / Josepha 1890–91: 0 correspondências. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>apontadores FS Lagares/Pombeiro/Travanca: lacuna FS Lagares 1781–1822; Travanca img 523/559/585/606/651. <span class="estado">registo</span></li>
+      <li><b>30 dez</b>casamento João Correia × Maria Exposta (2 Jan 1862, Pombeiro): fl. 8v–9, n.º 1 (S15) — documentado; G8. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>varreduras Travanca 1793–1819 e 1780–1818: 0 alvos. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>resolução São Tiago de Figueiró: Felgueiras não tem Figueiró; candidatas PPFR06 e PAMT32 (não indexadas). <span class="estado">catálogo</span></li>
+      <li><b>30 dez</b>índices Figueiró/Travanca/Lagares/Margaride/Torrados/Rebordões: Travanca img 185 (Antonio Joze Teixeira × Josefa Maria); 0 Figueiró Anna Violante. <span class="estado">registo</span></li>
+      <li><b>30 dez</b>verificação batismo João (28 Mar 1818, Pombeiro): fl. 152v — documentado; corrige «Candida» → Custodia Maria. <span class="estado">documentado</span></li>
+      <li><b>30 dez</b>conflito 1858 vs 1862 / óbitos Pombeiro 1844–1861: test. 1858 foi Joze Correia (não João); único óbito Francisco Correia = 16 Jan 1848 (Pontido). <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>catálogo Serzedo (Guimarães): PGMR67 confirmado (distinto de Serzedelo). <span class="estado">catálogo</span></li>
+      <li><b>30 dez</b>batismo Maria Exposta (22 Abr 1840) + Roda P-A: 0 hits em Serzedo; Roda P-A (342 reg.) sem digitalização online. <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>pesquisa rápida José Francisco × Maria Vaz: 0 correspondências indexadas. <span class="estado">catálogo</span></li>
+      <li><b>30 dez</b>casamentos 1764–1794 (PPFR06 e PAMT32): 0 Manoel Pereira exatos; pista forte PAMT32/002/0005 fl. 36 (16 Nov 1783). <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>batismo Guilhermina (17 Dez 1889) / casamentos 1905–1911 / TCFLG 03542: Guilhermina sem averb. cas., f. 14 Fev 1972 (Barca, Maia). <span class="estado">imagem</span></li>
+      <li><b>30 dez</b>bloqueio PAMT32/001 / Anselmo / Pombeiro: pesquisa interrompida por quota (repõe ~2h44m). <span class="estado">bloqueado</span></li>
+      <li><b>30 dez</b>bloqueio Polvoreira / urbanas Guimarães (Abr 1840): pesquisa interrompida por quota. <span class="estado">bloqueado</span></li>
+      <li><b>30 dez</b>bloqueio PAMT32/001 (1783–1795) / Anselmo / Pombeiro (1826–1842): quota. <span class="estado">bloqueado</span></li>
+    </ul>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Descartados · verificados e excluídos</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Cada nome que entrou e saiu, com o motivo à vista.</p>
+    <table class="desc">
+      <thead><tr><th>data</th><th>ramo</th><th>cota</th><th>registo</th><th>motivo da exclusão</th></tr></thead>
+      <tbody>
+        <tr><td>29/12</td><td>Paterno B</td><td class="cota">PFLG32/001/0038, fl. 3</td><td>Francisco, b. 15 Mai 1910</td><td>Colisão OCR: filho de José Machado × Josepha Teixeira; casou 1937 com Arminda Conceição de Sousa (São Paio de Vizela).</td></tr>
+        <tr><td>29/12</td><td>Paterno B</td><td class="cota">PFLG32/001/0034, fl. 10</td><td>António, b. 18 Nov 1906</td><td>Filho de José Leite × Roza de Sampaio; casou 9 Jan 1943 com Maria da Conceição de Sousa (Serzedo); não José Teixeira.</td></tr>
+        <tr><td>29/12</td><td>Paterno A</td><td class="cota">PFLG32/001/0029, fl. 3v</td><td>José Maria, b. 18 Ago 1901</td><td>Filho de José Ribeiro × Anna Maria; casou com Rosa Ribeiro (14 Jan 1928 [?]), f. 1997.</td></tr>
+        <tr><td>29/12</td><td>Paterno A</td><td class="cota">PFLG07/001/0036, img 13/17</td><td>Emília, Jugueiros 1903</td><td>Pais José Maria d'Oliveira × Eufrasia Teixeira Leite (não Guilhermina Leite).</td></tr>
+        <tr><td>29/12</td><td>Paterno A</td><td class="cota">PFLG07/001/0041, img 19/27</td><td>Silvino, Jugueiros 1908</td><td>Mesmo casal de 1903 (José Maria d'Oliveira Leite × Eufrasia Teixeira Leite).</td></tr>
+        <tr><td>29/12</td><td>Paterno A</td><td class="cota">PFLG07/001/0042, img 24/28</td><td>Guilhermina, Jugueiros 1909</td><td>Averbamento 5: casou 13 Jul 1936 com Bernardino da Silva (Jugueiros), f. 29 Set 1941.</td></tr>
+        <tr><td>29/12</td><td>Paterno A</td><td class="cota">PFLG07/001/0035, fl. 15–15v</td><td>Guilhermina, Jugueiros 1902</td><td>Averbamento 1: casou 23 Mar 1933 com António Carreira (Antime, Fafe), f. 26 Mar 1982.</td></tr>
+        <tr><td>29/12</td><td>Materno</td><td class="cota">GCBRG H-D/099, 47955 (1961)</td><td>passaporte Joaquim Vaz</td><td>Filho de Paulino Manuel Vaz e Rosa Amelia Mendes Carvalho — outro Joaquim.</td></tr>
+        <tr><td>29/12</td><td>Materno</td><td class="cota">AMAP 861252 / 934614 / 128126</td><td>Joaquim Vaz × Sofia Mendes (9 Abr 1938)</td><td>Sofia Mendes viveu até 2006; Joaquim Vaz Mendes casado com Teresa de Jesus da Silva em 20 Jul 1971.</td></tr>
+        <tr><td>30/12</td><td>Paterno G6 Corrêa</td><td class="cota">PFLG15/002/0007</td><td>João An.to (1849); Sabina (22 Jan 1859)</td><td>João: filho natural de Josefa Rosa. Sabina: exposta da Roda do Porto (não Guimarães).</td></tr>
+        <tr><td>30/12</td><td>Paterno G7 Corrêa</td><td class="cota">PFLG15/003/0007, m0054</td><td>Francisco Peixoto (22 Jun 1858)</td><td>Esposo de Rosa Efigenia (não Francisco Correia × Rosa Maria).</td></tr>
+        <tr><td>30/12</td><td>Paterno G8–G9 Teixeira</td><td class="cota">PAMT36/001/0009; PAMT36/002/0005</td><td>Antonio Teixeira / Maria Josefa (1799–1808)</td><td>Homónimos com pais/lugares distintos (Moreira, Estrada, Louzado, Fontedimento, Roza Maria, Anna Maria).</td></tr>
+        <tr><td>30/12</td><td>Paterno G8–G9 Teixeira</td><td class="cota">FamilySearch 004337191</td><td>Antonio Teixeira × Maria Jozeta Maria (1799, 1773)</td><td>Pais distintos de Josefa Maria (Manoel de Souza × Luiza).</td></tr>
+        <tr><td>30/12</td><td>Paterno G9 Figueiró</td><td class="cota">PAMT32/002/0004, p106</td><td>Manoel Pereira Mendes × Maria Josefa (Fev 1766)</td><td>Pais e cônjuge distintos de Manoel Pereira × Anna Violante.</td></tr>
+        <tr><td>30/12</td><td>Paterno G8 Teixeira</td><td class="cota">PAMT36/002/0005, p7</td><td>Joze Ferreira × Roza Maria (1782)</td><td>Filha de Antonio Teixeira × Roza Maria (Moreira); não Maria Josefa (Fontainhas).</td></tr>
+        <tr><td>30/12</td><td>Paterno G10 Figueiró</td><td class="cota">PAMT32/002/0004, fl. 53 e 76</td><td>Manoel Antonio × Maria Josefa (29 Mai 1758); Manoel Teixeira × Maria Josefa (11 Out 1758)</td><td>Filho natural de Bernardo Antonio de Freitas × Roza / Manoel Teixeira; distintos de Manoel Antonio × Maria Teixeira (Espadanido).</td></tr>
+        <tr><td>30/12</td><td>Paterno G8 Travanca</td><td class="cota">PAMT36/001/0008, p120</td><td>Jozé (28 Jan 1784, Moreira)</td><td>3.º casal distinto: avós Manoel Ferreira × Salvadora [?] e Antonio [?] × Lourença [?] da Silva (S. Pedro de Caide).</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Portais · o que se procurou e onde</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Dezassete portais e índices, com o resultado real de cada um.</p>
+    <table class="desc">
+      <thead><tr><th>portal</th><th>estado</th><th>achado-chave</th></tr></thead>
+      <tbody>
+        <tr><td>AMAP — Guimarães (archeevo.amap.pt)</td><td>ACCESSIBLE</td><td>1 match: escritura 1971 PT/AMAP/NOT/CNGMR02/002/10-7-8-31/000005 (Joaquim Vaz Mendes × Teresa de Jesus da Silva). «Leite de Oliveira» = 337 hits (cluster Lugar de Sá / São Paio de Vizela).</td></tr>
+        <tr><td>Digitarq (digitarq.arquivos.pt)</td><td>ACCESSIBLE</td><td>Hosts PFLG32 (Vila Fria) e TCFLG. 1 lead exacto Moisés Leite de Oliveira (1969, ANTT). 11 inventários de Vila Fria (8 Oliveira + 3 Teixeira). 12 livros de casamentos 1900–1911 lidos.</td></tr>
+        <tr><td>Arquivo Municipal de Felgueiras</td><td>ACCESSIBLE</td><td>0 exactos para Moisés/Teixeira de Oliveira/Leite de Oliveira/Maria do Rosário/Carlos Manuel/Maria Emília. 44 registos de Vila Fria (Confraria do Santíssimo, Irmandade de São Pedro).</td></tr>
+        <tr><td>Tombo.pt</td><td>ACCESSIBLE</td><td>Diretório: slugs corrigidos /f/flg32, /m/flg, /f/gmr69, /f/gmr75, /m/gmr.</td></tr>
+        <tr><td>ADB / UMinho (pesquisa.adb.uminho.pt)</td><td>ACCESSIBLE</td><td>0 exactos. 5 registos colaterais Leite [de] Oliveira em São Paio de Vizela (1832–1959). 80 «Tabuadelo» (0 alvos).</td></tr>
+        <tr><td>Casa de Sarmento (porgener.csarmento.uminho.pt)</td><td>ACCESSIBLE</td><td>0 exactos para os 6 indivíduos em Vila Fria, Felgueiras e Guimarães.</td></tr>
+        <tr><td>WikiTree</td><td>ACCESSIBLE</td><td>0 perfis correspondentes para os 4 avós (nomes completos e fallbacks).</td></tr>
+        <tr><td>Geneall (geneall.net)</td><td>ACESSO PARCIAL</td><td>Pesquisa rápida e fórum abertos (0 alvos). Datas, lugares e fontes exigem Geneall Plus.</td></tr>
+        <tr><td>Geneanet (pt.geneanet.org)</td><td>ACESSO PARCIAL</td><td>Resultados iniciais apenas séc. XVI–XIX; limite de visualização anónima.</td></tr>
+        <tr><td>Publicações da Justiça (publicacoes.mj.pt)</td><td>CAPTCHA</td><td>Homepage carrega; /Pesquisa.aspx exige reCAPTCHA Enterprise. NIPC 501638458 não consultado.</td></tr>
+        <tr><td>Archives Portal Europe</td><td>CAPTCHA</td><td>HTTP 403 Cloudflare. Não contornado.</td></tr>
+        <tr><td>Arquivo Histórico Militar</td><td>ERRO</td><td>Timeout (&gt;30s); abortado antes de consultas.</td></tr>
+        <tr><td>FamilySearch (logado)</td><td>ACCESSIBLE</td><td>0 links diretos provados (imagens restritas), mas OCR Full-Text: Image 84 (1910, 0038) matched as 3 queries José Teixeira × Maria da Conceição de Sousa. Image 45 (1907, 0035) «Guilhermina Leite».</td></tr>
+        <tr><td>GeneaPT (paroquiais.genea.pt)</td><td>ACCESSIBLE</td><td>0 registos indexados em Vila Fria (113 livros) e Tabuadelo (19); Guimarães (2.194).</td></tr>
+        <tr><td>Arquivo.pt</td><td>ACCESSIBLE</td><td>Achado provável: obituário atesempre.pt (17 Nov 2018) de Joaquim Vaz Mendes (18 Jun 1933 – 5 Nov 2018, Tabuadelo), pais José Mendes × Ana da Conceição. Confirmou ANTT 1969.</td></tr>
+        <tr><td>Passaportes (GCPRT &amp; GCBRG)</td><td>ACCESSIBLE</td><td>Digitarq GCPRT = 0 nominais (lote unindexed Felgueiras 1947, 639 imgs). ADB Braga = 0 correspondências em Vila Fria/Tabuadelo (apenas cluster São Paio de Vizela 1869, 1959).</td></tr>
+        <tr><td>Open-web (findagrave, geni, remessas.cepese)</td><td>ACCESSIBLE</td><td>0 matches para os 4 avós e os 4 bisavós paternos.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Hipóteses · candidatos à Geração 4 (não confirmados)</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Nenhum dos registos abaixo foi fundido no GEDCOM; ficam catalogados com referência exacta para confronto.</p>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">A. Tabuadelo / Polvoreira (AMAP) — Joaquim Vaz &amp; Sofia Mendes (provavelmente casal distinto)</h4>
+    <ul style="font-size:13px;margin:0 0 10px;padding-left:18px">
+      <li>Joaquim Vaz (n.º 138): b. 22 Jan 1917, Tabuadelo São Cipriano; pais Albano Vaz × Bernardina Vaz; f. 2002 (assento óbito n.º 770) — PT/AMAP/ADP/REGCVLGMR/004/10-18-18-2/00001/000138.</li>
+      <li>Sofia Mendes (n.º 245): b. 11 Feb 1918, Polvoreira São Pedro; pais António Mendes × Carolina Exposta; f. 2006 — PT/AMAP/ADP/REGCVLGMR/004/10-18-18-7/00001/000245.</li>
+      <li>Casamento verificado em índice 1938 (128126): Joaquim Vaz e Sofia Mendes | 81 | 9 | Abril [1938].</li>
+      <li>Lead comercial: Joaquim Vaz Mendes &amp; Irmão, Lda. (NIF 501638458, Polvoreira) — CAE 02200 (exploração florestal) = «vendia cavacos» (3 coincidências).</li>
+    </ul>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">B. Vila Fria (Digitarq TCFLG) — 11 inventários (8 Oliveira + 3 Teixeira)</h4>
+    <ul style="font-size:13px;margin:0 0 10px;padding-left:18px">
+      <li>TCFLG/077/02893 (1893–1912): Rita de Sousa × inventariante Emília Augusta de Oliveira (Vila Fria).</li>
+      <li>TCFLG/077/03278 (1904–1905): António Pinto de Carvalho × Emília Augusta de Oliveira.</li>
+      <li>TCFLG/077/03179 (1901–1902): Manuel Teixeira × inventariante Josefa Leite (Vila Fria).</li>
+      <li>TCFLG/076/02389 e 02375 (1911–1914): António Teixeira Leite Guimarães (Vila Fria).</li>
+      <li>TCFLG/077/02757 e 03637 (1890–1913): José António de Oliveira × Maria Joana Peixoto (Vila Fria; ligado a ADB 1851).</li>
+      <li>TCFLG/077/03724 (1913–1914): Teresa de Oliveira (Vila Fria). TCFLG/077/03439 (1907–1908): Eduardo Ribeiro × Teresa de Oliveira.</li>
+      <li>TCFLG/077/03161 (1901–1902): Ana Dias de Oliveira (Vila Fria). TCFLG/077/04460 (1931): Maria de Oliveira (Jugueiros) × Rosa de Oliveira (Vila Fria).</li>
+    </ul>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">C. Vila Fria Marriage Books 1900–1911 (PFLG32/002) — todos os 12 livros lidos</h4>
+    <p style="font-size:13px;margin:0 0 10px">0 casamentos paired Moisés/Leite de Oliveira × Maria do Rosário/Sousa Teixeira. Hits colaterais: 1901 (Oliveira + Leite, Simão Valente da Costa × Irene Leite da Cunha); 1903 (Manoel da Costa × Rosa Leite); 1906 (Francisco Pinto de Carvalho × Luzia de Sousa, filho de Emília Augusta d'Oliveira); 1910 (Theresa de Jesus d'Oliveira).</p>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">D. Moisés Leite de Oliveira — lead exacto e cluster Lugar de Sá / São Paio de Vizela</h4>
+    <ul style="font-size:13px;margin:0 0 10px;padding-left:18px">
+      <li>Lead exacto: PT/TT/SGPCM-GMC/001/0037/05127 (11 Abr 1969, Ofício e nota informativa, Moisés Leite de Oliveira, Gabinete Marcelo Caetano) — 2 fólios, sem paróquia online.</li>
+      <li>Guilherme Leite de Oliveira (b. 17 Feb 1909, Vila Fria): pais Manoel Leite de Oliveira × Camila Leite (FamilySearch).</li>
+      <li>Manuel Leite de Oliveira (1916, AMAP): «morador no lugar de Sá, freguesia de Vila Fria».</li>
+      <li>Fernando Leite de Oliveira (b. 6 Mar 1921, Vila Fria) × Laura Leite Machado (São Paio de Vizela) — AMAP 798323.</li>
+      <li>Luís Leite de Oliveira (b. 25 Jan 1912, São Paio de Vizela) casou 1935 com Maria da Costa Ferreira (Vila Fria) — AMAP 838612.</li>
+      <li>João Leite de Oliveira (1883, S. Paio de Vizela vs Vila Fria casa Nova de Sá) — TCFLG.</li>
+      <li>António José Leite (1792, prazo do casal do Fundo de Eiriz, Santa Maria de Vila Fria) — AMAP.</li>
+      <li>ADB Braga: 5 registos Leite [de] Oliveira em São Paio de Vizela (1832–1959).</li>
+      <li>Maria do Rosário Sousa Teixeira: 0 exactos em Digitarq e AMAP.</li>
+    </ul>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">E. Tabuadelo 1900–1910 — casamentos (PGMR69) e varredura de nascimentos 1911–1921</h4>
+    <p style="font-size:13px;margin:0 0 10px">Linhagem Vaz + Mendes em Tabuadelo (Boa-Vista): António Vaz d'Araújo × Anna Isabel Mendes (5 filhas casadas 1900–1909, 2 com dispensa de 4.º grau). Albano Vaz (filho de José Vaz d'Araújo × Anna da Costa) × Bernardina Vaz (filha de José Alves × Emília Vaz) casaram 6 Dez 1908. Varredura de 8 nascimentos «Vaz Mendes» em Tabuadelo/Polvoreira (1911–1921): 0 pares pai Vaz + mãe Mendes directos; Joaquim Vaz Mendes provavelmente nascido após 1921.</p>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Próximos passos</h3>
+    <ul class="diario">
+      <li><b>Assento 77/1925</b>casamento de José Teixeira × Maria da Conceição de Sousa (14 Set 1925, Civil Online ou CRAV/ADPRT) desbloqueia pais e naturalidade de Maria da Conceição de Sousa.</li>
+      <li><b>Nascimento 15/02/1933</b>assento de Moisés desbloqueia José Maria de Oliveira × Guilhermina Leite (G4 e G5).</li>
+      <li><b>AMAP Guimarães</b>email enviado a 30/12 (08:52) com pedido da escritura de 1971 e do assento 54/1921. Resposta pendente.</li>
+      <li><b>Travanca (PAMT36)</b>localizar batismo de Anselmo; atenção à armadilha de homonímia dos dois casais de 1799.</li>
+      <li><b>Figueiró (PAMT32)</b>pista forte: Manoel Luis × Anna Violante (16 Nov 1783, Borba de Godim), com banhos publicados em Lagares. Fora do registo até leitura de PAMT32/001.</li>
+      <li><b>Escritura 1971</b>pedir reprodução digital a AMAP (PT/AMAP/NOT/CNGMR02/002/10-7-8-31/000005) para confirmar naturalidade/residência de Joaquim Vaz Mendes × Teresa de Jesus da Silva.</li>
+      <li><b>ANTT 1969</b>pedir reprodução a CRAV dos 2 fólios PT/TT/SGPCM-GMC/001/0037/05127 (Moisés Leite de Oliveira) para confirmar morada.</li>
+      <li><b>TCFLG/077/03542</b>pedir páginas de declarações de cabeça-de-casal a CRAV/ADPRT para hipótese Pe. Abílio Leite Sampaio.</li>
+    </ul>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Atalho · 2 gerações desbloqueadas (1925–1936)</h3>
+    <ul class="diario">
+      <li><b>Casamento 77/1925</b>Conservatória do Registo Civil de Felgueiras, 14 Set 1925 — José Teixeira × Maria da Conceição de Sousa. Revela imediatamente pais, idade e naturalidade de Maria da Conceição de Sousa (@I11@). Se já transferido para ADPRT, pedir via CRAV.</li>
+      <li><b>Nascimento 15/02/1933</b>Moisés Leite de Oliveira — desbloqueia José Maria de Oliveira × Guilhermina Leite (G4 + G5) e naturalidades.</li>
+      <li><b>Nascimento 18/07/1933</b>Joaquim Vaz Mendes — confirma ou descarta José Mendes × Ana da Conceição (José Francisco × Maria Vaz).</li>
+      <li><b>Nascimento 07/06/1936</b>Teresa de Jesus da Silva — desbloqueia 2 bisavós e 4 trisavós da linha materna.</li>
+      <li><b>Arquivos gratuitos</b>São Veríssimo de Lagares (PFLG08) e Santa Maria de Pombeiro (PFLG15) para recuar à G8; São Paio de Vizela e Vila Fria (1875–1879) para José Maria de Oliveira × Guilhermina Leite.</li>
+    </ul>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Arquivos paroquiais · cobertura e importação</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Tombo.pt: Vila Fria (Felgueiras, Porto) — 39/39 baptismos, 37/37 casamentos, 37/37 óbitos, 1/1 confirmações (1571–1911). Tabuadelo (Guimarães, Braga) — 35/35 livros (1617–1911) + anexa Santa Eulália de Pentieiros. Pós-1911 não digitalizado: pedir Assentos via Civil Online ou CRAV/ADPRT.</p>
+    <ul style="font-size:13px;margin:0 0 10px;padding-left:18px">
+      <li><b>DEAT Y</b>os quatro avós estão marcados como falecidos (data desconhecida) no GEDCOM, para que FamilySearch/WikiTree os tratem como elegíveis para perfis públicos e matching automático.</li>
+      <li><b>Importação do .ged</b>Gramps (importar) ou Ancestris (abre directo); FamilySearch (conta gratuita) para verificar registos portugueses indexados e árvores colaborativas (Leite de Oliveira, Sousa Teixeira, Vaz Mendes, da Silva).</li>
+      <li><b>Verificação de óbitos</b>pesquisas abertas (findagrave, geni, remessas.cepese) devolveram 0 matches para os 4 avós e 4 bisavós paternos; obituários online não indexados (mortes anteriores à indexação local).</li>
+      <li><b>Pistas secundárias</b>obituário atesempre.pt (17 Nov 2018): Joaquim Vaz Mendes (18 Jun 1933 – 5 Nov 2018, Tabuadelo), pais José Mendes × Ana da Conceição; confirma ANTT 1969. Pista oral: Padre Abílio Leite Sampaio (1881–1953, Barca/Maia), padrinho em Jugueiros 1909, hipótese fora do .ged. Maria Exposta: Roda de Guimarães, Serzedo/Roda P-A (342 reg., sem digitalização online). AMAP: 1010875, 128189, 814654, 614817 (casamento José Mendes × Ana da Conceição, 22/03/1921, n.º 54).</li>
+    </ul>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Pedidos · Civil Online / AMAP / CRAV (minutas)</h3>
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">A. Resumo de pedidos no Civil Online (1925, 1933, 1936)</h4>
+    <table class="desc">
+      <thead><tr><th>prioridade</th><th>tipo</th><th>nome</th><th>data</th><th>concelho</th><th>o que desbloqueia</th></tr></thead>
+      <tbody>
+        <tr><td>1.º</td><td>Nascimento</td><td>Moisés Leite de Oliveira</td><td>15/02/1933</td><td>Felgueiras (Vila Fria)</td><td>Fecha G4 (José Maria de Oliveira × Guilhermina Leite) + 4 trisavós (G5).</td></tr>
+        <tr><td>2.º</td><td>Casamento n.º 77/1925</td><td>José Teixeira × Maria da Conceição de Sousa</td><td>14/09/1925</td><td>Felgueiras (Vila Fria) ou CRAV/ADPRT</td><td>Pais, idade e naturalidade de Maria da Conceição de Sousa (@I11@).</td></tr>
+        <tr><td>3.º</td><td>Nascimento</td><td>Joaquim Vaz Mendes</td><td>18/07/1933 (verificar também 18/06/1933)</td><td>Guimarães (Tabuadelo)</td><td>Confirma ou descarta José Mendes × Ana da Conceição.</td></tr>
+        <tr><td>4.º</td><td>Nascimento</td><td>Teresa de Jesus da Silva</td><td>07/06/1936</td><td>Guimarães (Tabuadelo)</td><td>Desbloqueia 2 bisavós e 4 trisavós da linha materna.</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">B. Minuta de email — AMAP Guimarães (arquivo.municipal@cm-guimaraes.pt)</h4>
+    <details style="margin:0 0 10px">
+      <summary style="cursor:pointer;font-size:13px;color:var(--azul)">abrir minuta (escritura 1971 + assento 54/1921)</summary>
+      <pre style="font-size:12px;white-space:pre-wrap;background:var(--pagina);padding:12px;border:1px solid var(--line);margin-top:8px">Assunto: Pedido de referência e reprodução digital — Escritura de 20/07/1971 (PT/AMAP/NOT/CNGMR02/002/10-7-8-31/000005) e assentos civis
+
+Exmos. Senhores,
+
+Solicito a V. referência e orçamento de reprodução digital para investigação genealógica familiar:
+
+1. Escritura de compra e venda (20/07/1971) — 2.º Cartório Notarial de Guimarães
+   - Código de referência: PT/AMAP/NOT/CNGMR02/002/10-7-8-31/000005
+   - Livro: Livro de notas para escrituras diversas nº 50 C (cota 10-7-8-31), Livro Nº 50C-10
+   - Outorgantes: Joaquim Vaz Mendes casado com Teresa de Jesus da Silva
+
+2. Assento de casamento n.º 54 de 22/03/1921 (opcional, para confirmar ligação ao ramo Tabuadelo/Pentieiros)
+   - Código do livro: PT/AMAP/ADP/REGCVLGMR/001/10-19-1-19 (índice fl. 200)
+   - Nubentes: José Mendes e Ana da Conceição
+
+Perguntas concretas:
+1. A escritura de 1971 indica a freguesia de naturalidade e residência de Joaquim Vaz Mendes e Teresa de Jesus da Silva?
+2. O assento n.º 54/1921 está disponível para reprodução digital completa?
+3. Existe averbamento posterior de óbito ou de nascimento nos dois documentos?
+4. Qual o procedimento e custo total para envio em formato digital?
+5. Caso algum dos livros exija pedido presencial ou via outro serviço, qual o canal indicado?
+
+Com os melhores cumprimentos,
+Luís Carlos Mendes de Oliveira</pre>
+    </details>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">C. Minuta de pedido — CRAV / ANTT (PT/TT/SGPCM-GMC/001/0037/05127)</h4>
+    <details style="margin:0 0 10px">
+      <summary style="cursor:pointer;font-size:13px;color:var(--azul)">abrir minuta (Moisés Leite de Oliveira, 11 Abr 1969)</summary>
+      <pre style="font-size:12px;white-space:pre-wrap;background:var(--pagina);padding:12px;border:1px solid var(--line);margin-top:8px">Assunto: Pedido de reprodução digital — PT/TT/SGPCM-GMC/001/0037/05127 (11/04/1969)
+
+Exmos. Senhores,
+
+Solicito a reprodução digital integral (2 fólios) do seguinte documento para confirmação de morada/identidade em investigação genealógica:
+
+- Fundo: Secretaria-Geral da Presidência do Conselho de Ministros — Gabinete Marcelo Caetano (Correspondência de Particulares)
+- Código de referência: PT/TT/SGPCM-GMC/001/0037/05127
+- Cota: cx. 37, doc. 5127
+- Data: 11 de abril de 1969
+- Título: Ofício e nota informativa referentes ao envio da carta de Moisés Leite de Oliveira
+
+Perguntas concretas:
+1. Os 2 fólios estão disponíveis para reprodução digital?
+2. A carta indica morada ou naturalidade em Vila Fria / Felgueiras?
+3. Qual o custo e prazo estimado de entrega em formato digital?
+
+Com os melhores cumprimentos,
+Luís Carlos Mendes de Oliveira</pre>
+    </details>
+
+    <h4 style="font-family:var(--fd);font-size:17px;margin:14px 0 4px">D. Minuta de pedido — CRAV / ADPRT (TCFLG/077/03542, hipótese Pe. Abílio)</h4>
+    <details style="margin:0 0 10px">
+      <summary style="cursor:pointer;font-size:13px;color:var(--azul)">abrir minuta (inventário 1909–1910, Jugueiros)</summary>
+      <pre style="font-size:12px;white-space:pre-wrap;background:var(--pagina);padding:12px;border:1px solid var(--line);margin-top:8px">Assunto: Pedido de orçamento e reprodução parcial — PT/ADPRT/JUD/TCFLG/077/03542 (1909-1910)
+
+Exmos. Senhores,
+
+Para investigação genealógica familiar, solicito orçamento de reprodução digital (em primeiro lugar apenas das páginas das declarações do cabeça-de-casal / relação de herdeiros, para confirmar filiações e cônjuges) do seguinte processo:
+
+- Código de referência: PT/ADPRT/JUD/TCFLG/077/03542
+- Cota original: 654/1909 | Cota atual: G/12/2/3-261.3542
+- Datas: 1909-04-01 a 1910-07-15
+- Título: Inventário por óbito de Francisco de Freitas Sampaio (Jugueiros, Felgueiras; inventariante: Abílio Leite Sampaio; inclui apenso orfanológico de 1895 por óbito de Emília Leite Fernandes)
+
+Perguntas concretas:
+1. Qual o número aproximado de páginas das declarações de cabeça-de-casal / lista de herdeiros (no processo de 1909 e no apenso de 1895)?
+2. Qual o orçamento para envio dessas páginas em formato digital?
+
+Com os melhores cumprimentos,
+Luís Carlos Mendes de Oliveira</pre>
+    </details>
+
+    <h3 style="font-size:20px;margin:26px 0 6px">Caderno de imagens · evidências</h3>
+    <p class="hint" style="font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px;margin:0 0 10px">Oito capturas da sessão de pesquisa (DigitArq, 30/12). A identificação fólio a fólio fica para a produção; abre cada uma para a ver em grande.</p>
+    <div class="evgrid">
+      <a href="assets/evidence/final_step_906.png"><img src="assets/evidence/final_step_906.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_4965.png"><img src="assets/evidence/final_step_4965.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_3867.png"><img src="assets/evidence/final_step_3867.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_4117.png"><img src="assets/evidence/final_step_4117.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_3662.png"><img src="assets/evidence/final_step_3662.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_2922.png"><img src="assets/evidence/final_step_2922.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_2668.png"><img src="assets/evidence/final_step_2668.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+      <a href="assets/evidence/final_step_2070.png"><img src="assets/evidence/final_step_2070.png" alt="captura da sessão de pesquisa" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <span class="fsig">Fólio de Família</span>
+  <span>Fontes: ADPRT/DigitArq · AMAP · em consulta</span>
+  <span>Pedido AMAP enviado a 30/12 · resposta pendente</span>
+  <span><a href="alternativas.html">direções alternativas</a></span>
+</footer>
+
+<div id="folio" role="dialog" aria-modal="true" aria-labelledby="fott" aria-hidden="true" inert>
+  <button class="fo-close" id="foclose">fechar Esc</button>
+  <div class="fo-head"><div class="addr" id="foaddr"></div><div class="tt" id="fott"></div></div>
+  <div class="fo-tabs" id="fotabs"></div>
+  <div class="fo-body" id="fobody" tabindex="0"></div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="captura em grande" aria-hidden="true" inert>
+  <button class="x" id="lbx">fechar Esc</button>
+  <img id="lbimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="captura da sessão de pesquisa, em grande">
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const tsvg = document.getElementById("treesvg");
+const nodesById = {}, edgeList = [];
+const svgNS = "http://www.w3.org/2000/svg";
+const el = (t, at) => { const e = document.createElementNS(svgNS, t); for (const k in at || {}) e.setAttribute(k, at[k]); return e; };
+
+const I = {}, F = {}, S = {};
+DATA.individuals.forEach(p => I[p.id] = p);
+DATA.families.forEach(f => F[f.id] = f);
+DATA.sources.forEach(s => S[s.id] = s);
+(function(){ const ac=document.getElementById("arqcount"); if(ac) ac.textContent = DATA.meta.counts.sources + " fólios · " + DATA.meta.counts.individuals + " pessoas · " + DATA.meta.generations + " gerações"; })();
+(function(){ document.querySelectorAll("table.desc").forEach(t => { const w=document.createElement("div"); w.style.overflowX="auto"; w.style.maxWidth="100%"; w.style.webkitOverflowScrolling="touch"; t.parentNode.insertBefore(w,t); w.appendChild(t); }); })();
+
+const nameOf = id => { const p = I[id]; if (!p) return id; const r = (p.names[0] || {}).raw || ""; return r.replace(/\//g, "").replace(/\s+/g, " ").trim(); };
+const firstOf = id => { const p = I[id]; return ((p.names[0] || {}).givn || "").split(" ")[0] || "?"; };
+const yearOf = d => { const m = (d || "").match(/(\d{4})/); return m ? +m[1] : null; };
+const yearsOf = id => { const p = I[id]; let b = null, d = null, est = false; (p.events || []).forEach(ev => { if (/BET|BEF|ABT/i.test(ev.date || "")) return; const y = yearOf(ev.date); if (!y) return; if (ev.tag === "BIRT") b = y; if (ev.tag === "DEAT") d = y; }); if (!b) { b = [null,1991,1962,1933,1905,1875,1845,1815,1785,1760,1735][p.generation]; est = true; } return (est ? "~" : "") + b + "–" + (d ? d : ""); };
+const occOf = id => { const p = I[id]; const os = (p.events || []).filter(e => e.tag === "OCCU").map(e => e.value || e.note || "").filter(Boolean); return os.join("; "); };
+const placOf = id => { const p = I[id]; const b = (p.events || []).find(e => e.tag === "BIRT"); if (b && b.plac) return b.plac.split(",")[0].trim(); const r = (p.events || []).find(e => e.tag === "RESI"); return r && r.plac ? r.plac.split(",")[0].trim() : ""; };
+const citationsOf = id => { const out = []; (I[id].events || []).forEach(ev => (ev.citations || []).forEach(c => out.push(c))); const p = I[id]; (p.fams || []).concat(p.famc || []).forEach(fid => { const f = F[fid]; if (f) (f.events || []).forEach(ev => (ev.citations || []).forEach(c => { if (!out.some(o => o.sour === c.sour)) out.push(c); })); }); return out; };
+const GENL = { 1:"tu",2:"pais",3:"avós",4:"bisavós",5:"trisavós",6:"tetravós",7:"pentavós",8:"hexavós",9:"heptavós",10:"octavós" };
+const SEX = p => p.sex === "F";
+function genWord(g, sex, teu) {
+  const t = ["","","pai/mãe","avô/avó","bisavô/bisavó","trisavô/trisavó","tetravô/tetravó","pentavô/pentavó","hexavô/hexavó","heptavô/heptavó","octavô/octavó"][g];
+  if (!t) return "";
+  const isF = sex === "F";
+  const w = t.split("/")[isF ? 1 : 0];
+  return teu ? (isF ? "tua " : "teu ") + w : w;
+}
+function branchColor(id) {
+  const n = nameOf(id);
+  if (/mendes|vaz/i.test(n)) return getVar("--azul");
+  if (/corr[eê]/i.test(n)) return getVar("--ocre");
+  if (/da costa|diniz|pereira/i.test(n)) return getVar("--musgo");
+  return getVar("--sepia");
+}
+const getVar = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+const VIEWS = [["capa","Capa"],["historia","História"],["arquivo","Arquivo"],["arvore","Árvore"],["lugares","Lugares"],["vidas","Vidas"],["caderno","Caderno"]];
+const nav = $("#nav");
+VIEWS.forEach(([id, lab]) => { const b = document.createElement("button"); b.textContent = lab; b.dataset.v = id; b.onclick = () => goView(id); nav.appendChild(b); });
+function goView(id) {
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
+  history.replaceState(null, "", "?view=" + id);
+  clearSel();
+  window.scrollTo(0, 0);
+  if (id === "arvore") requestAnimationFrame(renderTree);
+}
+document.querySelectorAll(".porta").forEach(b => b.onclick = () => goView(b.dataset.go));
+const vq = new URLSearchParams(location.search).get("view");
+if (vq && VIEWS.some(v => v[0] === vq)) goView(vq); else nav.querySelector("button").classList.add("on");
+$("#sala").onclick = () => { const on = document.documentElement.dataset.v === "sala"; document.documentElement.dataset.v = on ? "assento" : "sala"; $("#sala").setAttribute("aria-pressed", String(!on)); $("#sala").textContent = on ? "sala de arquivo" : "voltar ao papel"; rebuildColors(); };
+if (new URLSearchParams(location.search).get("v") === "sala") $("#sala").click();
+
+(function () {
+  const CAP = [DATA.meta.counts.individuals, DATA.meta.generations, DATA.meta.counts.families, DATA.meta.counts.sources];
+  document.querySelectorAll(".contagens b").forEach((b, i) => {
+    const n = CAP[i];
+    if (RM) { b.textContent = n; return; }
+    const t0 = performance.now() + i * 120;
+    (function tick(t) {
+      const p = Math.min(1, Math.max(0, (t - t0) / 900));
+      b.textContent = String(Math.round(n * p));
+      if (p < 1) requestAnimationFrame(tick);
+    })(performance.now());
+  });
+  const yrs = { 10:"séc. XVIII",9:"c. 1770–1830",8:"c. 1790–1860",7:"c. 1810–1890",6:"c. 1835–1910",5:"c. 1865–1940",4:"c. 1895–1975",3:"1933",2:"c. 1960",1:"1991" };
+  const ft = $("#filetes");
+  for (let g = 10; g >= 1; g--) {
+    const d = document.createElement("div");
+    d.className = "filete";
+    d.innerHTML = '<span class="gl">G' + g + "</span><span class=\"ln\"></span><span class=\"yrs\">" + yrs[g] + "</span>";
+    if (g === 6) d.innerHTML = '<span class="gl" style="color:var(--fio)">G6</span><span class="ln" style="background:var(--fio)"></span><span class="yrs" style="color:var(--fio)">a Roda, 1868</span>';
+    ft.appendChild(d);
+    setTimeout(() => d.classList.add("lit"), RM ? 0 : 420 + (10 - g) * 90);
+  }
+})();
+
+const tocLinks = [...document.querySelectorAll(".toc a")];
+const ondeEl = $("#onde");
+const spy = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    tocLinks.forEach(a => a.classList.toggle("on", a.dataset.cap === e.target.id));
+    ondeEl.textContent = "estás no capítulo " + a2r(e.target.id);
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+["c1","c2","c3"].forEach(c => spy.observe(document.getElementById(c)));
+function a2r(c) { return { c1: "I", c2: "II", c3: "III" }[c] || c; }
+
+const folio = $("#folio");
+function parseCota(s) {
+  const t = s.text || "";
+  const cota = (t.match(/PT\/[A-Z]+\/[^\s|]+/) || [""])[0];
+  const fol = (t.match(/fl\.?\s*[\d]+v?(-[\d]+v?)?/) || [""])[0];
+  const as = (t.match(/assento n\.?[ºo]\s*[\d]+/) || [""])[0];
+  return { cota, fol, as };
+}
+function openFolio(id) {
+  const s = S[id]; if (!s) return;
+  const c = parseCota(s);
+  $("#foaddr").textContent = [c.cota, c.fol, c.as].filter(Boolean).join(" · ") || "fonte " + id;
+  $("#fott").textContent = s.title.split(" - ")[0];
+  const tabs = ["Transcrição", "Nomes", "Ficha", "Citação"];
+  const tabbar = $("#fotabs"); tabbar.innerHTML = "";
+  tabs.forEach((t, i) => { const b = document.createElement("button"); b.textContent = t; if (!i) b.classList.add("on"); b.onclick = () => { tabbar.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); renderTab(i); }; tabbar.appendChild(b); });
+  renderTab(0);
+  folio.classList.add("open"); folio.setAttribute("aria-hidden", "false"); folio.removeAttribute("inert");
+  $("#fobody").focus();
+  function renderTab(i) {
+    const b = $("#fobody"); b.innerHTML = "";
+    if (i === 0) {
+      const p = document.createElement("p");
+      p.innerHTML = fmtTrans(s.text || "(transcrição em curso)");
+      b.appendChild(p);
+      if (/PFLG15\/001\/0012/.test(s.title + s.text) && /1868/.test(s.text)) { const d = document.createElement("p"); d.className = "small"; d.style.marginTop = "14px"; d.textContent = "região citada: assento n.º 19, fl. 77v (imagem de produção)"; b.appendChild(d); }
+    } else if (i === 1) {
+      const people = DATA.individuals.filter(p => {
+        if ((p.events || []).some(e => (e.citations || []).some(ct => ct.sour === id))) return true;
+        return (p.fams || []).concat(p.famc || []).some(fid => { const f = F[fid]; return f && (f.events || []).some(e => (e.citations || []).some(ct => ct.sour === id)); });
+      });
+      if (!people.length) { b.textContent = "Nenhuma pessoa ligada ainda."; return; }
+      people.forEach(p => { const chip = document.createElement("button"); chip.className = "nmchip"; chip.textContent = nameOf(p.id); chip.onclick = () => { closeFolio(); goView("arvore"); select(p.id, true); }; b.appendChild(chip); });
+    } else if (i === 2) {
+      const r = (DATA.repositories.find(x => x.id === s.repo) || {}).name || "arquivo";
+      const isImg = /imagem/i.test(s.text || "");
+      const consulted = (s.text.match(/Consulted (\d{4}-\d{2}-\d{2})/) || [])[1] || "2026-12-30";
+      b.innerHTML = "<div class='cita'><b>Arquivo</b>" + (parseCota(s).cota || "—") + " · " + r + "</div>" +
+        "<div class='cita'><b>Fonte digital</b>" + r + ", consultado a " + consulted + ".</div>" +
+        "<div class='cita'><b>Leitura</b>" + (isImg ? "nível imagem · documentado" : "catálogo · nível registo") + "</div>";
+    } else {
+      const c2 = parseCota(s);
+      const r = (DATA.repositories.find(x => x.id === s.repo) || {}).name || "arquivo";
+      const prefix = s.repo === "R2" ? "PT/AMAP" : "PT/ADPRT";
+      const host = s.repo === "R2" ? "archeevo.amap.pt" : "digitarq.arquivos.pt";
+      const txt = prefix + " — " + s.title + ". " + [c2.cota, c2.fol, c2.as].filter(Boolean).join(", ") + ". In: " + r + " (" + host + "). Consulta 2026-12-30.";
+      b.innerHTML = "<div class='cita'><b>Citação curta</b>" + c2.cota + " " + c2.fol + "</div><div class='cita'><b>Citação completa</b>" + txt + "</div>";
+      const cb = document.createElement("button"); cb.className = "copy"; cb.textContent = "copiar citação";
+      cb.onclick = () => { try { navigator.clipboard.writeText(txt); cb.textContent = "copiado"; } catch (e) { cb.textContent = txt; } };
+      b.appendChild(cb);
+    }
+  }
+}
+function fmtTrans(t) {
+  let h = t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  h = h.replace(/\[(\d\?\/\d+\?|[^\]]{0,30}\?)\]/g, '<span class="unc">[$1]</span>');
+  h = h.replace(/(Sam |d'esta|n'esta|freguezia|mil e oitocentos)/g, m => "<i>" + m + "</i>");
+  h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--azul);text-decoration:underline;word-break:break-all">$1</a>');
+  return h;
+}
+function closeFolio() { folio.classList.remove("open"); folio.setAttribute("aria-hidden", "true"); folio.setAttribute("inert", ""); document.body.classList.remove("pinned"); }
+$("#foclose").onclick = closeFolio;
+document.addEventListener("click", e => { const a = e.target.closest(".ancora, .fcard"); if (!a) return; const id = a.dataset.folio; if (id) { e.preventDefault(); openFolio(id); } });
+
+(function () {
+  function meta(s) {
+    const title = (s.title || "").toLowerCase();
+    const text = (s.text || "").toLowerCase();
+    let lug = "";
+    ["vila fria","tabuadelo","pombeiro","lagares","figueiró","travanca","guimarães","margaride","torrados","torres vedras","valongo"].forEach(l => { if (title.includes(l)) lug = lug || l; });
+    if (!lug) ["vila fria","tabuadelo","pombeiro","lagares","figueiró","travanca","guimarães","margaride","torrados","torres vedras","valongo"].forEach(l => { if (text.includes(l)) lug = lug || l; });
+    const tipo = /casamento/.test(text + " " + title) ? "casamento" : /bapt/.test(text + " " + title) ? "batismo" : /escritura/.test(text + " " + title) ? "escritura" : /óbito|averb/.test(text + " " + title) ? "averbamento" : "registo";
+    const ym = (s.text || "").match(/1[6-9]\d\d/); const y = ym ? +ym[0] : null;
+    const sec = y ? (Math.floor(y / 100) + 1) : "";
+    return { lug, tipo, sec, yr: y };
+  }
+  const cards = DATA.sources.map(s => ({ s, m: meta(s) }));
+  const selL = $("#fl"), selT = $("#ft"), selS = $("#fs");
+  [...new Set(cards.map(c => c.m.lug).filter(Boolean))].sort().forEach(l => selL.add(new Option(l, l)));
+  [...new Set(cards.map(c => c.m.tipo))].sort().forEach(t => selT.add(new Option(t, t)));
+  [...new Set(cards.map(c => c.m.sec).filter(Boolean))].sort((a, b) => a - b).forEach(s => selS.add(new Option(s + "º séc.", String(s))));
+  const grid = $("#grid");
+  function render() {
+    const q = $("#fq").value.toLowerCase();
+    grid.innerHTML = "";
+    const list = cards.filter(c => {
+      if (q && !(c.s.title + " " + c.s.text).toLowerCase().includes(q)) return false;
+      if (selL.value && c.m.lug !== selL.value) return false;
+      if (selT.value && c.m.tipo !== selT.value) return false;
+      if (selS.value && String(c.m.sec) !== selS.value) return false;
+      return true;
+    });
+    list.forEach(c => {
+      const d = document.createElement("button");
+      d.className = "fcard"; d.dataset.folio = c.s.id;
+      let who = '';
+      for (const p of DATA.individuals) { if ((p.events||[]).some(e=>(e.citations||[]).some(cc=>cc.sour===c.s.id))) { who = nameOf(p.id); break; } }
+      if (!who) { for (const f of DATA.families) { if ((f.events||[]).some(e=>(e.citations||[]).some(cc=>cc.sour===c.s.id))) { const h = f.husb && I[f.husb] ? nameOf(f.husb) : ''; const w = f.wife && I[f.wife] ? nameOf(f.wife) : ''; who = [h, w].filter(Boolean).join(' × '); break; } } }
+      if (!who) { const m2 = c.s.title.match(/\(([^)]+)\)/); who = m2 ? m2[1].split(',')[0].trim() : ''; }
+      who = who.replace(/July/g,'julho').replace(/October/g,'outubro').replace(/January/g,'janeiro').replace(/February/g,'fevereiro').replace(/March/g,'março').replace(/April/g,'abril').replace(/May/g,'maio').replace(/June/g,'junho').replace(/August/g,'agosto').replace(/September/g,'setembro').replace(/November/g,'novembro').replace(/December/g,'dezembro');
+      const act = c.m.tipo.charAt(0).toUpperCase() + c.m.tipo.slice(1);
+      const yr = c.m.yr ? ' · ' + c.m.yr : '';
+      const label = who ? act + ' de ' + who + yr : act + yr;
+      d.innerHTML = '<span class="cat">' + c.m.tipo.toUpperCase() + '</span><span class="tt">' + label + '</span><span class="cota">' + (parseCota(c.s).cota || "") + " " + (parseCota(c.s).fol || "") + ' ↗</span>';
+      grid.appendChild(d);
+    });
+    if (!list.length) grid.innerHTML = "<div style='padding:20px;background:var(--papel)' class='hint'>nada encontrado</div>";
+  }
+  ["fq","fl","ft","fs"].forEach(id => { $("#" + id).addEventListener("input", render); $("#" + id).addEventListener("change", render); });
+  render();
+})();
+
+const CARD_W = 220, CARD_H = 110;
+const TREE_TOP = 40, GEN_H = 200;
+let maxGenShown = 10;
+const byGen = {};
+DATA.individuals.forEach(p => { (byGen[p.generation] = byGen[p.generation] || []).push(p); });
+const treePos = {};
+(function () {
+  const reachFams = new Set();
+  (function collect(f){ if(!f || reachFams.has(f)) return; reachFams.add(f); const fam=F[f]; if(!fam) return; const h=I[fam.husb], w=I[fam.wife]; for(const p of [h,w]) if(p && p.famc && p.famc[0]) collect(p.famc[0]); })((I["I1"] && I["I1"].famc && I["I1"].famc[0]));
+  function childGen(fid){ const f=F[fid]; return (f && f.chil && f.chil.length) ? Math.min(...f.chil.map(c=> (I[c] && I[c].generation) || 99)) : 99; }
+  const sortedFams = [...reachFams].sort((a,b)=>childGen(a)-childGen(b));
+  const SIB = 260;   // horizontal step between siblings
+  const COUPLE = 240; // center-to-center between spouses
+  const V_BAND = 200;
+  const bandY = g => 40 + (10 - g) * V_BAND;
+  for(const fid of sortedFams){
+    const fam=F[fid]; if(!fam) continue;
+    const cgen=childGen(fid); const pgen=cgen+1;
+    const kids=(fam.chil||[]).filter(c=>I[c]);
+    for(const c of kids){ if(!treePos[c]) treePos[c]={}; treePos[c].y=bandY(cgen); }
+    const known=kids.filter(c=>treePos[c] && treePos[c].x!=null);
+    if(known.length===0){
+      const n=kids.length; const start=-(n-1)*SIB/2;
+      kids.forEach((c,i)=>{ if(!treePos[c]) treePos[c]={}; treePos[c].x=start+i*SIB; treePos[c].y=bandY(cgen); });
+    } else {
+      let cursor=Math.max(...known.map(c=>treePos[c].x))+SIB;
+      for(const c of kids) if(treePos[c].x==null){ treePos[c].x=cursor; cursor+=SIB; }
+    }
+    const xs=kids.map(c=>treePos[c].x);
+    if(!xs.length) continue;
+    const mid=(Math.min(...xs)+Math.max(...xs))/2;
+    if(fam.husb){ if(!treePos[fam.husb]) treePos[fam.husb]={}; treePos[fam.husb].x=mid-COUPLE/2; treePos[fam.husb].y=bandY(pgen); }
+    if(fam.wife){ if(!treePos[fam.wife]) treePos[fam.wife]={}; treePos[fam.wife].x=mid+COUPLE/2; treePos[fam.wife].y=bandY(pgen); }
+  }
+  // collision avoidance per generation band
+  const byY = {};
+  Object.keys(treePos).forEach(id=>{ const t=treePos[id]; (byY[t.y]=byY[t.y]||[]).push(id); });
+  Object.values(byY).forEach(ids=>{
+    ids.sort((a,b)=>treePos[a].x-treePos[b].x);
+    for(let i=1;i<ids.length;i++){
+      const prev=treePos[ids[i-1]], cur=treePos[ids[i]];
+      const minGap = 230;
+      if(cur.x - prev.x < minGap){ cur.x = prev.x + minGap; }
+    }
+  });
+  DATA.individuals.forEach(p=>{ if(treePos[p.id] && treePos[p.id].y==null) treePos[p.id].y = bandY(p.generation||1); if(treePos[p.id] && treePos[p.id].x==null) treePos[p.id].x = 0; });
+  // center the whole tree horizontally around 0
+  const allX = Object.values(treePos).map(t=>t.x);
+  const minX = Math.min(...allX), maxX = Math.max(...allX);
+  const shift = -(minX+maxX)/2;
+  Object.values(treePos).forEach(t=>{ t.x += shift; });
+})();
+const coupleMid = fam => { const a = treePos[fam.husb], b = treePos[fam.wife]; return a && b ? (a.x + b.x) / 2 : (a || b).x; };
+const bandY = g => 40 + (10 - g) * 200;
+
+function renderTree() {
+  tsvg.innerHTML = "";
+  for (const k in nodesById) delete nodesById[k];
+  edgeList.length = 0;
+  const eb = document.querySelector('.tr-top .expandbtn'); if (eb) eb.remove();
+  const yrs = { 10:"séc. XVIII",9:"c. 1770–1830",8:"c. 1790–1860",7:"c. 1810–1890",6:"c. 1835–1910",5:"c. 1865–1940",4:"c. 1895–1975",3:"1933",2:"c. 1960",1:"1991" };
+  for (let g = 1; g <= Math.min(maxGenShown, 10); g++) {
+    const y = TREE_TOP + (10 - g) * GEN_H;
+    const lab = el("text", { x: 8, y: y - 34, class: "bandlab" }); lab.textContent = "G" + g;
+    tsvg.appendChild(lab);
+    const fv = (tsvg.getAttribute("viewBox") || "").split(" ").map(Number);
+    const lineEnd = fv.length === 4 && fv[2] > 500 ? fv[0] + fv[2] - 30 : 1160;
+    const ln = el("line", { x1: 46, y1: y - 28, x2: lineEnd, y2: y - 28, stroke: "var(--line)", "stroke-width": "1" });
+    tsvg.appendChild(ln);
+  }
+  DATA.families.forEach(f => {
+    if (!f.husb || !f.wife || !treePos[f.husb] || !treePos[f.wife]) return;
+    if (I[f.husb] && I[f.husb].generation > maxGenShown) return;
+    if (I[f.wife] && I[f.wife].generation > maxGenShown) return;
+    const kids = (f.chil || []).filter(cid => treePos[cid] && I[cid] && I[cid].generation <= maxGenShown);
+    if (!kids.length) return;
+    const a = treePos[f.husb], b = treePos[f.wife];
+    const mid = (a.x + b.x) / 2;
+    const unionY = a.y + CARD_H + 40;
+    const un = el("circle", { cx: mid, cy: unionY, r: 10, class: "union", "data-fam": f.id });
+    un.style.cursor = "pointer";
+    tsvg.appendChild(un);
+    [f.husb, f.wife].forEach(id => {
+      const p = treePos[id];
+      const path = el("path", { d: "M" + p.x + " " + (p.y + CARD_H) + " L" + p.x + " " + unionY + " L" + mid + " " + unionY, class: "edge" });
+      tsvg.appendChild(path); edgeList.push({ el: path, fam: f.id, kind: "par", ids: [id] });
+    });
+    const xs = kids.map(cid => treePos[cid].x);
+    const minx = Math.min(...xs), maxx = Math.max(...xs);
+    const busY = unionY + 40;
+    if (kids.length > 1) {
+      const bus = el("path", { d: "M" + mid + " " + (unionY + 4) + " L" + mid + " " + busY + " M" + minx + " " + busY + " L" + maxx + " " + busY, class: "edge" });
+      tsvg.appendChild(bus); edgeList.push({ el: bus, fam: f.id, kind: "bus", ids: kids });
+    }
+    kids.forEach(cid => {
+      const c = treePos[cid];
+      if (kids.length > 1) {
+        const startY = busY;
+        const path = el("path", { d: "M" + c.x + " " + c.y + " L" + c.x + " " + startY, class: "edge" });
+        tsvg.appendChild(path); edgeList.push({ el: path, fam: f.id, kind: "chil", ids: [cid, f.husb, f.wife] });
+      } else {
+        const path = el("path", { d: "M" + mid + " " + (unionY + 4) + " L" + mid + " " + (c.y - 30) + " L" + c.x + " " + (c.y - 30) + " L" + c.x + " " + c.y, class: "edge" });
+        tsvg.appendChild(path); edgeList.push({ el: path, fam: f.id, kind: "chil", ids: [cid, f.husb, f.wife] });
+      }
+    });
+    un.addEventListener("click", () => openUnion(f.id));
+  });
+  DATA.individuals.forEach(p => {
+    const o = treePos[p.id]; if (!o) return;
+    if (p.generation > maxGenShown) return;
+    const g = el("g", { class: "node", transform: "translate(" + (o.x - CARD_W / 2) + "," + o.y + ")", tabindex: "0", role: "treeitem", "data-id": p.id, "aria-label": nameOf(p.id) });
+    const rect = el("rect", { x: 0, y: 0, width: CARD_W, height: CARD_H, rx: 4, class: "cardrect" });
+    g.appendChild(rect);
+    const filete = el("rect", { x: 0, y: 0, width: 4, height: CARD_H, class: "filete" });
+    const branchColor = nameOf(p.id).toLowerCase().includes("mendes") || nameOf(p.id).toLowerCase().includes("vaz") ? "var(--azul)" :
+      nameOf(p.id).toLowerCase().includes("corr") ? "var(--ocre)" :
+      nameOf(p.id).toLowerCase().includes("costa") ? "var(--musgo)" : "var(--sepia)";
+    filete.style.fill = branchColor;
+    g.appendChild(filete);
+    if (p.id === "I17") { g.classList.add("roda"); const inner = el("circle", { cx: 12, cy: 12, r: 8, fill: "none", stroke: "var(--fio)", "stroke-width": "1.5" }); g.appendChild(inner); }
+    const nm = el("text", { x: 12, y: 24, class: "cardname" });
+    const fullName = nameOf(p.id);
+    const ttitle = el("title"); ttitle.textContent = fullName; g.appendChild(ttitle);
+    let nameLines = 1;
+    if (fullName.length > 16) {
+      const parts = fullName.split(" ").filter(Boolean);
+      let acc = ""; let idx = 0;
+      for (idx = 0; idx < parts.length && (acc + parts[idx]).length <= 13; idx++) { acc += parts[idx] + " "; }
+      const l1 = parts.slice(0, idx);
+      let rest = parts.slice(idx), acc2 = ""; let j = 0;
+      for (j = 0; j < rest.length && (acc2 + rest[j]).length <= 13; j++) { acc2 += rest[j] + " "; }
+      const l2 = rest.slice(0, j);
+      const l3 = rest.slice(j);
+      if (l2.length && (l1.join(" ").length <= 14 && l2.join(" ").length <= 14 && (!l3.length || l3.join(" ").length <= 14))) {
+        nm.textContent = l1.join(" ");
+        nameLines = l3.length ? 3 : 2;
+        if (nameLines === 3) {
+          const nm2 = el("text", { x: 12, y: 44, class: "cardname" }); nm2.textContent = l2.join(" "); g.appendChild(nm2);
+          const nm3 = el("text", { x: 12, y: 66, class: "cardname" }); nm3.textContent = l3.join(" "); g.appendChild(nm3);
+        } else {
+          const nm2 = el("text", { x: 12, y: 44, class: "cardname" }); nm2.textContent = l2.join(" "); g.appendChild(nm2);
+        }
+      } else nm.textContent = fullName.length > 18 ? fullName.slice(0, 17) + "…" : fullName;
+    } else nm.textContent = fullName;
+    nm.setAttribute("y", nameLines === 3 ? 20 : (nameLines === 2 ? 22 : 24));
+    g.appendChild(nm);
+    const yr = el("text", { x: 12, y: nameLines === 3 ? 82 : (nameLines === 2 ? 64 : 44), class: "cardyears" }); yr.textContent = yearsOf(p.id); g.appendChild(yr);
+    if (nameLines < 3) { const pl = el("text", { x: 12, y: nameLines === 2 ? 82 : 62, class: "cardplace" }); pl.textContent = placOf(p.id).split(",")[0]; g.appendChild(pl); }
+    if ((I[p.id].events || []).some(e => (e.citations || []).length)) { const mk = el("text", { x: CARD_W - 16, y: 16, class: "cardplace" }); mk.textContent = "↗"; mk.style.fill = "var(--fio)"; mk.style.fontSize = "12px"; g.appendChild(mk); }
+    g.addEventListener("click", () => kinMode ? kinPick(p.id) : select(p.id));
+    g.addEventListener("dblclick", () => { const cs = citationsOf(p.id); if (cs && cs.length) openFolio(cs[0].sour); else select(p.id); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); kinMode ? kinPick(p.id) : select(p.id); } });
+    tsvg.appendChild(g); nodesById[p.id] = g;
+  });
+  const btn = document.createElement("button");
+  btn.className = "expandbtn";
+  btn.textContent = maxGenShown < 10 ? "mostrar mais gerações →" : "mostrar menos gerações";
+  btn.style.cssText = "margin-left:8px";
+  btn.setAttribute("aria-pressed", String(maxGenShown >= 10));
+  btn.onclick = () => { maxGenShown = maxGenShown < 10 ? Math.min(10, maxGenShown + 3) : 4; btn.setAttribute("aria-pressed", String(maxGenShown >= 10)); btn.textContent = maxGenShown < 10 ? "mostrar mais gerações →" : "mostrar menos gerações"; renderTree(); };
+  const trTop = document.querySelector(".tr-top");
+  if (trTop) trTop.appendChild(btn);
+  fitTree();
+}
+function fitTree() {
+  const xs = Object.values(treePos).map(t => t.x);
+  const ys = Object.values(treePos).map(t => t.y);
+  const minX = Math.min(...xs) - 160, maxX = Math.max(...xs) + 160;
+  const minY = 0, maxY = Math.max(...ys) + 160;
+  tsvg.setAttribute("viewBox", minX + " " + minY + " " + (maxX - minX) + " " + (maxY - minY));
+}
+renderTree();
+
+function openUnion(fid) { const fam = F[fid]; if (!fam) return; const cs = (fam.events || []).flatMap(e => e.citations || []); if (cs.length) { openFolio(cs[0].sour); return; } if (fam.husb) select(fam.husb); }
+function ancOf(id) { const out = new Set([id]); const st = [id]; while (st.length) { const x = st.pop(); (I[x].famc || []).forEach(f => { const fam = F[f]; if (fam) [fam.husb, fam.wife].forEach(par => { if (par && !out.has(par)) { out.add(par); st.push(par); } }); }); } return out; }
+function descOf(id) { const out = new Set([id]); const st = [id]; while (st.length) { const x = st.pop(); (I[x].fams || []).forEach(f => (F[f].chil || []).forEach(c => { if (c && !out.has(c)) { out.add(c); st.push(c); } })); } return out; }
+
+var selected = null;
+function select(id, focus) {
+  selected = id;
+  const set = new Set([...ancOf(id), ...descOf(id)]);
+  DATA.individuals.forEach(p => { const n = nodesById[p.id]; if (!n) return; n.classList.toggle("dim", !set.has(p.id)); n.querySelectorAll(".cardrect").forEach(m => m.classList.toggle("litc", set.has(p.id))); });
+  edgeList.forEach(e => { const on = set.has(e.ids[0]) && (e.kind === "chil" ? set.has(e.ids[1]) || set.has(e.ids[2]) : true); e.el.classList.toggle("lit", on); e.el.classList.toggle("dim", !on); });
+  const litEdges = edgeList.filter(e => e.el.classList.contains("lit")).map(e => e.el);
+  try { runNeedle(litEdges); } catch (e) {}
+  const p = I[id];
+  const insp = $("#insp");
+  let rl;
+  if (id === "I1") rl = "o probando";
+  else if (ancOf("I1").has(id)) rl = genWord(p.generation, p.sex, true);
+  else {
+    const fc = (p.famc || []).map(f => F[f]).filter(Boolean)[0];
+    const sib = fc && [fc.husb, fc.wife].concat(fc.chil || []).find(x => x && x !== id && ancOf("I1").has(x));
+    rl = sib ? "irmã/irmão de " + firstOf(sib) : "parente colateral";
+    rl = rl.replace("irmã/irmão", SEX(p) ? "irmã" : "irmão");
+  }
+  const cs = citationsOf(id);
+  const primary = cs.length ? "<button data-folio=\"" + cs[0].sour + "\" style=\"background:var(--fio);color:var(--papel);border-color:var(--fio)\">abrir fólio " + cs[0].sour + "</button>" : "";
+  insp.innerHTML = '<div class="rl">' + rl + "</div><div class=\"nm2\">" + nameOf(id) + "</div><div class=\"dt\">" + [yearsOf(id), placOf(id), occOf(id)].filter(Boolean).join(" · ") + "</div><div class=\"src\">" + primary + cs.slice(1, 4).map(c => "<button data-folio=\"" + c.sour + "\">" + c.sour + (c.page ? " " + c.page.split(",")[0] : "") + "</button>").join("") + "</div>";
+  insp.classList.add("open");
+  insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
+  tsvg.classList.add("litmode");
+  $("#kh").textContent = nameOf(id) + " · esc limpa o foco";
+}
+function clearSel() {
+  selected = null;
+  const svgEl = document.getElementById("treesvg");
+  if (svgEl) svgEl.classList.remove("litmode");
+  DATA.individuals.forEach(p => { const n = nodesById[p.id]; if (n) { n.classList.remove("dim"); n.querySelectorAll(".cardrect").forEach(m => m.classList.remove("litc")); } });
+  edgeList.forEach(e => e.el.classList.remove("lit", "dim"));
+  $("#insp").classList.remove("open");
+  $("#kin").classList.remove("open");
+}
+let needleEl = null;
+function runNeedle(edges) {
+  if (needleEl) needleEl.remove();
+  if (RM || !edges.length) return;
+  needleEl = el("circle", { r: 3, fill: "var(--fio)" });
+  tsvg.appendChild(needleEl);
+  const segs = edges.map(p => ({ p, len: p.getTotalLength() }));
+  const total = segs.reduce((a, s) => a + s.len, 0) || 1;
+  const dur = Math.min(1200, Math.max(500, total * 2));
+  const t0 = performance.now();
+  (function step(t) {
+    let d = Math.min(1, (t - t0) / dur) * total, i = 0;
+    while (i < segs.length - 1 && d > segs[i].len) { d -= segs[i].len; i++; }
+    const pt = segs[i].p.getPointAtLength(Math.min(d, segs[i].len));
+    needleEl.setAttribute("cx", pt.x); needleEl.setAttribute("cy", pt.y);
+    if (t - t0 < dur) requestAnimationFrame(step); else needleEl.remove();
+  })(performance.now());
+}
+
+/* como se ligam */
+let kinMode = false, kinA = null;
+$("#kb").onclick = () => {
+  kinMode = !kinMode; kinA = null;
+  $("#kb").classList.toggle("on", kinMode);
+  $("#kb").setAttribute("aria-pressed", String(kinMode));
+  $("#kh").textContent = kinMode ? "escolhe duas pessoas no diagrama" : "seleciona uma pessoa para acender a linhagem";
+  $("#kin").classList.remove("open");
+};
+function kinPick(id) {
+  if (!kinA) { kinA = id; $("#kh").textContent = "primeira: " + nameOf(id) + " · agora a segunda"; return; }
+  const a = kinA, b = id; kinA = null; kinMode = false;
+  $("#kb").classList.remove("on"); $("#kb").setAttribute("aria-pressed", "false");
+  const rel = kinName(a, b);
+  const kin = $("#kin");
+  kin.innerHTML = (a === "I1" || b === "I1" ? "" : nameOf(a) + " e " + nameOf(b) + ": ") + "<strong style='color:var(--fio)'>" + rel + "</strong>";
+  kin.classList.add("open");
+  const set = new Set([...ancOf(a), ...ancOf(b), ...descOf(a), ...descOf(b)]);
+  DATA.individuals.forEach(p => { const n = nodesById[p.id]; if (!n) return; n.classList.toggle("dim", !set.has(p.id)); n.querySelectorAll(".cardrect").forEach(m => m.classList.toggle("litc", set.has(p.id))); });
+  edgeList.forEach(e => { const on = set.has(e.ids[0]) && (e.kind === "chil" ? set.has(e.ids[1]) || set.has(e.ids[2]) : true); e.el.classList.toggle("lit", on); e.el.classList.toggle("dim", !on); });
+  const litEdges = edgeList.filter(e => e.el.classList.contains("lit")).map(e => e.el);
+  try { runNeedle(litEdges); } catch (e) {}
+  $("#kh").textContent = "esc limpa o foco";
+}
+function kinName(a, b) {
+  const anA = ancOf(a), anB = ancOf(b);
+  if (anA.has(b) || anB.has(a)) {
+    const [anc, oth] = anA.has(b) ? [b, a] : [a, b];
+    const g = I[anc].generation;
+    const masc = ["", "", "pai", "avô", "bisavô", "trisavô", "tetravô", "pentavô", "hexavô", "heptavô", "octavô"];
+    const fem = ["", "", "mãe", "avó", "bisavó", "trisavó", "tetravó", "pentavó", "hexavó", "heptavó", "octavó"];
+    const word = SEX(I[anc]) ? fem[g] : masc[g];
+    return oth === "I1" ? (SEX(I[anc]) ? "a tua " : "o teu ") + word : nameOf(anc) + " é " + word + " de " + nameOf(oth);
+  }
+  const fa = (I[a].famc || [])[0], fb = (I[b].famc || [])[0];
+  if (fa && fb && fa === fb) return SEX(I[b]) ? "irmãs ou irmãos" : "irmãos";
+  const sa = (I[a].fams || []).find(f => (F[f].chil || []).includes(b) || f && [F[f].husb, F[f].wife].includes(b));
+  if (sa || (I[b].fams || []).some(f => [F[f].husb, F[f].wife].includes(a))) return "cônjuges";
+  let best = null, bestD = 99;
+  anA.forEach(x => { if (anB.has(x)) { const d = I[x].generation; if (d < bestD) { bestD = d; best = x; } } });
+  if (best) return "parentes por " + nameOf(best) + " (G" + bestD + ")";
+  return "parentes";
+}
+
+/* lugares */
+(function () {
+  const NODES = [
+    { id: "guim", lab: "Guimarães", x: 150, y: 130, roda: true, nar: "Aqui girava a Roda onde a Maria foi exposta, em meados do século XIX. De Guimarães seguiu para o Pontido, onde criou os filhos." },
+    { id: "pom", lab: "Pombeiro", x: 250, y: 195, nar: "Pontido, Monte, Arregaça, Sigueirós, Grajo. Treze pessoas nasceram ou viveram nesta freguesia, de 1835 a 1940." },
+    { id: "lag", lab: "Lagares", x: 195, y: 262, nar: "São Veríssimo de Lagares: o casamento de 1801 que abre a décima geração, na Fonte Velha e no Calvário." },
+    { id: "vfr", lab: "Vila Fria", x: 330, y: 292, nar: "Rapozeira e Deveza. Ignacio e Maria Corrêa deixaram Pombeiro e acabaram aqui; os filhos Rosa e João nasceram-lhes cá." },
+    { id: "fig", lab: "Figueiró", x: 300, y: 225, nar: "São Tiago de Figueiró: os avós de Manoel Pereira, casados em Lagares em 1810." },
+    { id: "tra", lab: "Travanca", x: 400, y: 330, nar: "Amarante. António Teixeira e Maria Josefa das Fontainhas: o ramo que já lá estava antes de 1835." },
+    { id: "mar", lab: "Margaride", x: 240, y: 320, nar: "João da Costa e Roselia, naturais de Margaride [?], conforme o assento de 1801." },
+    { id: "tor", lab: "Torrados", x: 180, y: 350, nar: "Lamas, São Pedro de Torrados: [Justina?] de Amorim, octavó." },
+    { id: "tab", lab: "Tabuadelo", x: 105, y: 205, nar: "Guimarães, Tabuadelo: o ramo Vaz Mendes. Em investigação: a escritura de 1971 aguarda consulta no AMAP." },
+    { id: "tv", lab: "Torres Vedras", x: 150, y: 428, nar: "Para onde saiu João Teixeira, irmão do José. Faleceu lá em 1948." },
+    { id: "val", lab: "Valongo", x: 60, y: 400, dash: true, nar: "Ponto de chegada da família no século XX. Sem registo paroquial próprio nesta coleção." }
+  ];
+  const counts = {};
+  DATA.individuals.forEach(p => {
+    (p.events || []).forEach(ev => {
+      const pl = (ev.plac || "").toLowerCase();
+      NODES.forEach(n => { if (!n.dash && pl.includes(n.lab.toLowerCase().split(",")[0])) counts[n.id] = (counts[n.id] || 0) + (ev.tag === "BIRT" ? 1 : 0); });
+    });
+  });
+  const mapa = $("#mapa");
+  const nodesEl = {};
+  NODES.forEach(n => {
+    const r = n.dash ? 14 : Math.max(16, 14 + Math.sqrt(counts[n.id] || 1) * 4.5);
+    const g = el("g", { class: "mplace" + (n.roda ? " roda" : ""), transform: "translate(" + n.x + "," + n.y + ")", tabindex: "0", role: "button", "aria-label": n.lab });
+    g.appendChild(el("circle", { r: r, class: "disc" + (n.dash ? " est" : ""), "stroke-dasharray": n.dash ? "3 3" : "" }));
+    g.appendChild(el("circle", { r: r - 6, class: "discfill" }));
+    if (n.roda) g.appendChild(el("circle", { r: r - 8, fill: "none", stroke: "var(--fio)", "stroke-width": "1", "stroke-dasharray": "1 3" }));
+    const l = el("text", { y: r + 15, class: "mlab" }); l.textContent = n.lab; g.appendChild(l);
+    if (!n.dash) { const c = el("text", { y: 4, class: "mnum" }); c.textContent = counts[n.id] || "·"; g.appendChild(c); }
+    const open = () => showPlace(n);
+    g.addEventListener("click", open);
+    g.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+    mapa.appendChild(g); nodesEl[n.id] = g;
+  });
+  function showPlace(n) {
+    Object.values(nodesEl).forEach(g => g.classList.remove("sel"));
+    nodesEl[n.id].classList.add("sel");
+    const people = DATA.individuals.filter(p => (p.events || []).some(ev => ((ev.plac || "") + " " + nameOf(p.id)).toLowerCase().includes(n.lab.toLowerCase().split(",")[0])));
+    const srcs = DATA.sources.filter(s => (s.title + " " + s.text).toLowerCase().includes(n.lab.toLowerCase().split(",")[0]));
+    $("#lbody").innerHTML = "<div class='lp-t'>" + n.lab + (n.dash ? "" : " · " + (counts[n.id] || 0) + " nascimentos") + "</div><p class='nar'>" + n.nar + "</p>" +
+      (people.length ? "<div class='small' style='margin:10px 0 4px'>pessoas</div><ul>" + people.slice(0, 8).map(p => "<li>" + nameOf(p.id) + "</li>").join("") + "</ul>" : "") +
+      (srcs.length ? "<div class='small' style='margin:10px 0 4px'>fólios</div><div class='src'>" + srcs.slice(0, 4).map(s => "<button data-folio=\"" + s.id + "\">" + s.id + "</button>").join("") + "</div>" : "");
+    $("#lbody").querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
+  }
+  let jn = 0;
+  $("#jbtn").onclick = () => {
+    jn++;
+    const pts = [nodesEl.lag, nodesEl.pom, nodesEl.vfr].map(g => { const tr = g.getAttribute("transform").match(/([\d.]+),([\d.]+)/); return { x: +tr[1], y: +tr[2] }; });
+    const d = "M" + pts.map(p => p.x + " " + p.y).join(" L");
+    let path = $("#jpath");
+    if (!path) { path = el("path", { id: "jpath", fill: "none", stroke: "var(--fio)", "stroke-width": 2.5 }); mapa.appendChild(path); }
+    path.setAttribute("d", d);
+    path.style.transition = "none"; path.style.strokeDasharray = "none";
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len + " " + len;
+    path.style.strokeDashoffset = RM ? 0 : len;
+    if (!RM) path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1100, easing: "ease-out", fill: "forwards" });
+    else path.style.strokeDashoffset = 0;
+    $("#lbody").innerHTML = "<div class='lp-t'>Dos Lagares a Pombeiro, e a Vila Fria</div><p class='nar'>1801: Manoel da Costa casa em Lagares. Os filhos passam a Pombeiro; os netos de Ignacio e Maria Corrêa deixam o Monte e acabam na Rapozeira e na Deveza, em Vila Fria. Dois séculos em três freguesias.</p><div class='src'>" + ["S13","S7","S4","S5"].map(id => "<button data-folio=\"" + id + "\">" + id + "</button>").join("") + "</div>";
+    $("#lbody").querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
+  };
+  if (NODES && NODES.length) showPlace(NODES[0]);
+})();
+
+/* vidas */
+function renderVidas() {
+  const vl = $("#vlist"); vl.innerHTML = "";
+  const T0 = 1801, T1 = 2026;
+  const rows = DATA.individuals.slice().sort((a, b) => (+String(yearsOf(a.id)).split("–")[0] || 0) - (+String(yearsOf(b.id)).split("–")[0] || 0));
+  rows.forEach(p => {
+    const [bs, ds] = String(yearsOf(p.id)).split("–");
+    const b = +bs || null, d = +ds || null;
+    const realB = (p.events || []).some(ev => ev.tag === "BIRT" && yearOf(ev.date));
+    const realD = (p.events || []).some(ev => ev.tag === "DEAT" && yearOf(ev.date));
+    const est = !realB;
+    const x = y => ((Math.max(T0, Math.min(T1, y)) - T0) / (T1 - T0)) * 100;
+    const row = document.createElement("div");
+    row.className = "vrow"; row.tabIndex = 0; row.setAttribute("role", "button"); row.setAttribute("aria-label", nameOf(p.id));
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); } });
+    const bc = branchColor(p.id);
+    const end = Math.min(T1, d || (b ? b + 62 : (+bs || 1900) + 62));
+    row.innerHTML = "<span class='vn'>" + firstOf(p.id) + " <span style='color:var(--tinta-cls)'>" + nameOf(p.id).replace(firstOf(p.id), "").trim().slice(0, 22) + "</span></span><span class='vbar'>" +
+      "<span class='b " + (est ? "est" : "sol") + "' style='left:" + x(b || +bs) + "%;width:" + Math.max(1, x(end) - x(b || +bs)) + "%;--bc:" + bc + "'></span>" +
+      (realD ? "<span class='ev f' style='left:calc(" + x(d) + "% - 3px)' title='óbito'></span>" : "") + "</span>";
+    row.onclick = () => { goView("arvore"); setTimeout(() => { maxGenShown = Math.max(maxGenShown, (p.generation || 1) + 1); renderTree(); select(p.id); }, 60); };
+    vl.appendChild(row);
+  });
+}
+renderVidas();
+
+/* global keys */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeFolio(); clearSel(); kinMode = false; kinA = null; $("#kb").classList.remove("on"); closeLb(); }
+});
+function rebuildColors() { renderVidas(); }
+
+/* lightbox */
+function closeLb() { const lb = $("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lb.setAttribute("inert", ""); }
+$("#lbx").onclick = closeLb;
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+document.querySelectorAll(".evgrid a").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    $("#lbimg").src = a.getAttribute("href");
+    $("#lbcap").textContent = "captura da sessão de pesquisa · DigitArq · 30/12 · Esc para fechar";
+    $("#lb").classList.add("open");
+    $("#lb").setAttribute("aria-hidden", "false");
+    $("#lb").removeAttribute("inert");
+  });
+});
+</script>
+</body>
+</html>

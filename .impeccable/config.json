@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockups/index.html"
+        ],
+        "createdAt": "2026-12-30T10:57:39.764Z",
+        "reason": "Paleta de papel de arquivo: identidade Assento derivada do mundo do sujeito (levantamento-design.md §2.1), nao off-white por reflexo"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockups/final.html"
+        ],
+        "createdAt": "2026-12-30T15:51:19.730Z",
+        "reason": "Paleta de papel de arquivo: identidade Assento do levantamento-design.md (2.1 e 16), excecao sancionada"
+      }
+    ]
+  }
+}
