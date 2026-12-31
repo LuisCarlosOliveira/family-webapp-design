@@ -773,6 +773,8 @@ const nav = $("#nav");
 VIEWS.forEach(([id, lab]) => { const b = document.createElement("button"); b.textContent = lab; b.dataset.v = id; b.onclick = () => goView(id); nav.appendChild(b); });
 function goView(id) {
   if (document.getElementById("folio")?.classList.contains("open")) closeFolio();
+  kinMode = false; kinA = null;
+  const _kb = document.getElementById("kb"); if (_kb) { _kb.classList.remove("on"); _kb.setAttribute("aria-pressed", "false"); }
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
   nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === id); b.setAttribute("aria-current", b.dataset.v === id ? "page" : "false"); });
   history.replaceState(null, "", "?view=" + id);
@@ -1178,8 +1180,6 @@ function select(id, focus) {
 }
 function clearSel() {
   selected = null;
-  kinMode = false; kinA = null;
-  const _kb = document.getElementById("kb"); if (_kb) { _kb.classList.remove("on"); _kb.setAttribute("aria-pressed", "false"); }
   const svgEl = document.getElementById("treesvg");
   if (svgEl) svgEl.classList.remove("litmode");
   DATA.individuals.forEach(p => { const n = nodesById[p.id]; if (n) { n.classList.remove("dim"); n.querySelectorAll(".cardrect").forEach(m => m.classList.remove("litc")); } });
