@@ -959,7 +959,7 @@ document.addEventListener("click", e => { const a = e.target.closest(".ancora, .
 
 const CARD_W = 220, CARD_H = 110;
 const TREE_TOP = 40, GEN_H = 200;
-let maxGenShown = 4;
+let maxGenShown = 7;
 const byGen = {};
 DATA.individuals.forEach(p => { (byGen[p.generation] = byGen[p.generation] || []).push(p); });
 const treePos = {};
