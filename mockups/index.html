@@ -144,11 +144,19 @@ section.on{display:block}
 .litmode .edge.dim{opacity:.12}
 .litmode .bandlab,.litmode .bandyr{display:none}
 .expandbtn{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--azul);cursor:pointer;border:1px solid var(--line);border-radius:2px;padding:6px 12px}
-#insp{position:fixed;right:40px;top:210px;max-width:280px;background:var(--pagina);border:1px solid var(--line);padding:14px 16px;z-index:60;display:none}
+#insp{position:fixed;right:24px;top:96px;max-width:420px;max-height:78vh;overflow-y:auto;background:var(--pagina);border:1px solid var(--line);padding:16px 18px;z-index:60;display:none;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 #insp.open{display:block}
+#insp .close{position:absolute;top:8px;right:8px;font-size:11px;border:1px solid var(--line);border-radius:2px;padding:2px 8px}
 #insp .rl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fio)}
-#insp .nm2{font-family:var(--fd);font-size:18px;margin:2px 0}
-#insp .dt{font-size:12.5px;color:var(--tinta-cls)}
+#insp .nm2{font-family:var(--fd);font-size:22px;margin:2px 0 4px}
+#insp .dt{font-size:12.5px;color:var(--tinta-cls);margin-bottom:8px}
+#insp .sec{margin-top:10px}
+#insp .sec .sh{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-cls);margin-bottom:4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+#insp .ev{font-size:12.5px;margin:2px 0;display:grid;grid-template-columns:92px 1fr;gap:6px}
+#insp .ev b{color:var(--sepia);font-weight:500}
+#insp .link{font-size:12px;margin:2px 0}
+#insp .link button{font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:2px;margin:2px 4px 0 0}
+#insp .note{font-size:12px;color:var(--tinta-cls);margin-top:8px;font-style:italic}
 #insp .src button{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:2px;margin:2px 4px 0 0}
 #kin{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--pagina);border:1px solid var(--fio);padding:10px 18px;font-family:var(--fd);font-style:italic;font-size:16px;z-index:70;display:none}
 #kin.open{display:block}
@@ -1093,7 +1101,29 @@ function select(id, focus) {
   }
   const cs = citationsOf(id);
   const primary = cs.length ? "<button data-folio=\"" + cs[0].sour + "\" style=\"background:var(--fio);color:var(--papel);border-color:var(--fio)\">abrir fólio " + cs[0].sour + "</button>" : "";
-  insp.innerHTML = '<div class="rl">' + rl + "</div><div class=\"nm2\">" + nameOf(id) + "</div><div class=\"dt\">" + [yearsOf(id), placOf(id), occOf(id)].filter(Boolean).join(" · ") + "</div><div class=\"src\">" + primary + cs.slice(1, 4).map(c => "<button data-folio=\"" + c.sour + "\">" + c.sour + (c.page ? " " + c.page.split(",")[0] : "") + "</button>").join("") + "</div>";
+  const evLines = (p.events || []).map(ev => {
+    const y = yearOf(ev.date);
+    const label = ev.tag === "BIRT" ? "nascimento" : ev.tag === "DEAT" ? "óbito" : ev.tag === "OCCU" ? "ofício" : ev.tag === "RESI" ? "residência" : ev.tag === "MARR" ? "casamento" : ev.tag;
+    const date = ev.date ? ev.date.replace(/\s+/g, " ") : "";
+    const plac = ev.plac ? ev.plac.split(",")[0].trim() : "";
+    return "<div class='ev'><b>" + label + "</b><span>" + [date, plac, ev.note || ev.value || ""].filter(Boolean).join(" · ") + "</span></div>";
+  }).join("");
+  const famc = (p.famc || []).map(fid => F[fid]).filter(Boolean)[0];
+  const parents = famc ? ("<div class='link'><b style='color:var(--sepia)'>pais:</b> " + (famc.husb ? nameOf(famc.husb) : "—") + " × " + (famc.wife ? nameOf(famc.wife) : "—") + "</div>") : "";
+  const spouses = (p.fams || []).map(fid => {
+    const f = F[fid]; if (!f) return "";
+    const sp = f.husb === id ? f.wife : f.husb;
+    const ch = (f.chil || []).map(c => nameOf(c)).join(", ");
+    return "<div class='link'><b style='color:var(--sepia)'>cônjuge:</b> " + (sp ? nameOf(sp) : "—") + (ch ? " · filhos: " + ch : "") + "</div>";
+  }).join("");
+  const note = p.note ? "<details class='note' style='margin-top:8px'><summary style='cursor:pointer;font-size:11px;color:var(--tinta-cls)'>nota original do GEDCOM</summary><div style='font-size:11.5px;color:var(--tinta-cls);margin-top:4px;white-space:pre-wrap'>" + p.note.replace(/</g, "&lt;") + "</div></details>" : "";
+  insp.innerHTML = "<button class='close' onclick=\"clearSel()\">fechar Esc</button>" +
+    "<div class='rl'>" + rl + "</div><div class=\"nm2\">" + nameOf(id) + "</div>" +
+    "<div class='dt'>" + [yearsOf(id), placOf(id), occOf(id)].filter(Boolean).join(" · ") + (p.sex ? " · " + (p.sex === "F" ? "feminino" : "masculino") : "") + " · G" + p.generation + "</div>" +
+    "<div class='sec'><div class='sh'>eventos</div>" + (evLines || "<div class='ev'><span>—</span></div>") + "</div>" +
+    (parents || spouses ? "<div class='sec'><div class='sh'>família</div>" + parents + spouses + "</div>" : "") +
+    "<div class='sec'><div class='sh'>fólios</div><div class='src'>" + primary + cs.slice(1, 4).map(c => "<button data-folio=\"" + c.sour + "\">" + c.sour + (c.page ? " " + c.page.split(",")[0] : "") + "</button>").join("") + "</div></div>" +
+    note;
   insp.classList.add("open");
   insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
   tsvg.classList.add("litmode");
