@@ -26,13 +26,20 @@
   --tinta-cls:rgba(234,231,221,.62); --line:rgba(234,231,221,.18);
 }
 *{box-sizing:border-box}
+::selection{background:var(--fio);color:var(--papel)}
 html,body{margin:0;padding:0;background:var(--papel);color:var(--tinta);font-family:var(--fu);font-size:16px;line-height:1.55;scroll-behavior:smooth}
+html{scrollbar-width:thin;scrollbar-color:var(--sepia) var(--papel)}
+html::-webkit-scrollbar{width:8px;height:8px}
+html::-webkit-scrollbar-thumb{background:var(--sepia);border-radius:4px}
+html::-webkit-scrollbar-track{background:var(--papel)}
 body.pinned{overflow:hidden}
-a{color:var(--azul);text-decoration:none}
+a{color:var(--azul);text-decoration:none;text-underline-offset:.15em}
+input,textarea,select{caret-color:var(--fio)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:8px 12px;min-height:44px;min-width:44px}
+button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 svg [tabindex]:focus-visible,.vrow:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
-h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 
 .topbar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--pagina);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 16px;z-index:50}
 .topbar .brand{font-family:var(--fd);font-size:19px;letter-spacing:-.02em;margin-right:12px;white-space:nowrap}
@@ -51,13 +58,13 @@ section.on{display:block}
 #capa{position:relative}
 .capa-in{max-width:720px;margin:0 auto;padding:8vh 24px 6vh}
 .capa-in .small{margin-bottom:18px}
-.capa-in h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.025em}
+.capa-in h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.025em;font-weight:500}
 .capa-in h1 em{font-style:normal;color:var(--fio)}
 .capa-sub{font-family:var(--fd);font-style:italic;color:var(--sepia);margin:14px 0 34px;font-size:20px}
-.contagens{display:flex;gap:34px;flex-wrap:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:26px}
-.contagens div{font-family:var(--fd)}
-.contagens b{display:block;font-size:34px;font-weight:400;font-variant-numeric:tabular-nums}
-.contagens span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-cls)}
+.contagens{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:26px;font-family:var(--fd)}
+.contagens div{display:inline-flex;align-items:baseline;gap:6px}
+.contagens b{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.contagens span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-cls)}
 .filetes{margin:34px 0;user-select:none}
 #filetes .filete{display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease}
 .filete.lit{opacity:1;transform:none}
@@ -76,9 +83,9 @@ section.on{display:block}
 .toc a.on{color:var(--tinta);border-color:var(--fio)}
 .toc .onde{margin-top:18px;font-family:var(--fd);font-style:italic;color:var(--sepia);font-size:14px}
 .cap{margin-bottom:72px;max-width:640px}
-.cap h2{font-size:32px;margin-bottom:6px}
+.cap h2{font-size:32px;margin-bottom:6px;font-weight:500}
 .cap .lede{font-family:var(--fd);font-style:italic;color:var(--sepia);margin:0 0 22px;font-size:17px;line-height:1.6}
-.cap p{margin:0 0 16px}
+.cap p{margin:0 0 16px;text-wrap:pretty}
 .cap p .assento{color:var(--sepia);font-variant-numeric:tabular-nums}
 .ancora{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--sepia);border-radius:2px;padding:5px 12px;font-size:13px;margin:6px 0;transition:background .25s ease,color .25s ease}
 .ancora:hover,.ancora:focus-visible{background:var(--sepia);color:var(--papel)}
@@ -96,7 +103,7 @@ section.on{display:block}
 .fcard .tt{font-family:var(--fd);font-size:17px;line-height:1.3}
 .fcard .cota{font-size:12.5px;color:var(--sepia);font-variant-numeric:tabular-nums;margin-top:auto}
 
-#folio{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--pagina);border-left:1px solid var(--line);z-index:80;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}
+#folio{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--pagina);border-left:1px solid var(--line);z-index:80;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-8px 0 24px -4px rgba(0,0,0,.18)}
 #folio.open{transform:none}
 .fo-head{padding:18px 96px 10px 22px;border-bottom:1px solid var(--line);position:relative}
 .fo-head .addr{font-size:12px;letter-spacing:.05em;color:var(--sepia);font-variant-numeric:tabular-nums}
@@ -109,7 +116,8 @@ section.on{display:block}
 .fo-body .unc{border-bottom:1px dotted var(--sepia);font-style:italic}
 .fo-body .sig{font-family:var(--fs);font-size:19px;color:var(--sepia)}
 .nmchip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border:1px solid var(--line);border-radius:2px;font-size:13px;cursor:pointer}
-.nmchip:hover{border-color:var(--fio)}
+.nmchip:hover{border-color:var(--fio);background:var(--pagina)}
+.kbtn:hover,.expandbtn:hover{background:var(--pagina);border-color:var(--fio)}
 .cita{border:1px solid var(--line);padding:12px 14px;margin-bottom:12px}
 .cita b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--tinta-cls);margin-bottom:6px}
 .copy{border:1px solid var(--sepia);border-radius:2px;padding:6px 12px;font-size:12px;margin-top:6px}
@@ -209,10 +217,10 @@ section.on{display:block}
 .evgrid a{display:block;background:var(--papel)}
 .evgrid img{width:100%;display:block;opacity:.92;transition:opacity .2s ease}
 .evgrid a:hover img,.evgrid a:focus-visible img{opacity:1}
-.lb{position:fixed;inset:0;background:rgba(11,14,13,.9);z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+.lb{position:fixed;inset:0;background:rgba(11,14,13,.9);z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
 .lb.open{display:flex}
 .lb img{max-width:96vw;max-height:80vh;border:1px solid rgba(234,231,221,.25);background:#0B0E0D}
-.lb .cap{color:#EAE7DD;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lb .lb-cap{color:#EAE7DD;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .lb .x{position:absolute;top:16px;right:20px;color:#EAE7DD;font-size:13px;border:1px solid rgba(234,231,221,.35);padding:6px 12px}
 footer{border-top:1px solid var(--line);padding:26px 24px;font-size:12px;color:var(--tinta-cls);display:flex;gap:18px;flex-wrap:wrap}
 footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
@@ -254,9 +262,9 @@ footer .fsig{font-family:var(--fs);font-size:17px;color:var(--sepia)}
 
 <section id="capa" class="on" aria-label="capa">
   <div class="capa-in">
-    <div class="small">Oliveira &amp; Mendes · Minho e Valongo · 1801–2026</div>
     <h1>Livro de assentos<br>de uma <em>família</em></h1>
     <p class="capa-sub">Cada nome conduz a um fólio com endereço real; cada capítulo só avança ancorado na prova.</p>
+    <div class="small" style="margin-top:4px">Oliveira &amp; Mendes · Minho e Valongo · 1801–2026</div>
     <div class="contagens" role="list">
       <div role="listitem"><b data-n="57">0</b><span>pessoas</span></div>
       <div role="listitem"><b data-n="10">0</b><span>gerações</span></div>
@@ -705,7 +713,7 @@ Luís Carlos Mendes de Oliveira</pre>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="captura em grande" aria-hidden="true" inert>
   <button class="x" id="lbx">fechar Esc</button>
   <img id="lbimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="captura da sessão de pesquisa, em grande">
-  <div class="cap" id="lbcap"></div>
+  <div class="lb-cap" id="lbcap"></div>
 </div>
 
 <script src="data.js"></script>
@@ -945,7 +953,7 @@ document.addEventListener("click", e => { const a = e.target.closest(".ancora, .
 
 const CARD_W = 220, CARD_H = 110;
 const TREE_TOP = 40, GEN_H = 200;
-let maxGenShown = 10;
+let maxGenShown = 4;
 const byGen = {};
 DATA.individuals.forEach(p => { (byGen[p.generation] = byGen[p.generation] || []).push(p); });
 const treePos = {};
@@ -1360,7 +1368,7 @@ document.querySelectorAll(".evgrid a").forEach(a => {
     e.preventDefault();
     $("#lbimg").src = a.getAttribute("href");
     $("#lbimg").alt = "captura da sessão de pesquisa — " + (a.getAttribute("href").split("/").pop() || "");
-    $("#lbcap").textContent = "captura da sessão de pesquisa · DigitArq · 30/12 · Esc para fechar";
+    $("#lbcap").className = "lb-cap"; $("#lbcap").textContent = "captura da sessão de pesquisa · DigitArq · 30/12 · Esc para fechar";
     _lastFocus = document.activeElement; $("#lb").classList.add("open");
     $("#lb").setAttribute("aria-hidden", "false");
     $("#lb").removeAttribute("inert");
