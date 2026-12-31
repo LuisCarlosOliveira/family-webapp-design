@@ -771,6 +771,7 @@ const VIEWS = [["capa","Capa"],["historia","História"],["arquivo","Arquivo"],["
 const nav = $("#nav");
 VIEWS.forEach(([id, lab]) => { const b = document.createElement("button"); b.textContent = lab; b.dataset.v = id; b.onclick = () => goView(id); nav.appendChild(b); });
 function goView(id) {
+  if (document.getElementById("folio")?.classList.contains("open")) closeFolio();
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
   nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === id); b.setAttribute("aria-current", b.dataset.v === id ? "page" : "false"); });
   history.replaceState(null, "", "?view=" + id);
@@ -1170,12 +1171,14 @@ function select(id, focus) {
     note;
   insp.classList.add("open");
   insp.querySelectorAll("[data-folio]").forEach(b => b.onclick = () => openFolio(b.dataset.folio));
-  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); setTimeout(() => { const hs = [...document.querySelectorAll("#caderno h3")].find(h => /Hipóteses/i.test(h.textContent)); if (hs) hs.scrollIntoView({behavior:"smooth",block:"start"}); }, 120); });
+  insp.querySelectorAll(".ctx-go").forEach(b => b.onclick = () => { closeFolio(); goView("caderno"); setTimeout(() => { const hs = [...document.querySelectorAll("#caderno h3")].find(h => /Hipóteses/i.test(h.textContent)); if (hs) hs.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "start"}); }, 120); });
   tsvg.classList.add("litmode");
   $("#kh").textContent = nameOf(id) + " · esc limpa o foco";
 }
 function clearSel() {
   selected = null;
+  kinMode = false; kinA = null;
+  const _kb = document.getElementById("kb"); if (_kb) { _kb.classList.remove("on"); _kb.setAttribute("aria-pressed", "false"); }
   const svgEl = document.getElementById("treesvg");
   if (svgEl) svgEl.classList.remove("litmode");
   DATA.individuals.forEach(p => { const n = nodesById[p.id]; if (n) { n.classList.remove("dim"); n.querySelectorAll(".cardrect").forEach(m => m.classList.remove("litc")); } });
@@ -1336,7 +1339,7 @@ function renderVidas() {
     row.innerHTML = "<span class='vn'>" + firstOf(p.id) + " <span style='color:var(--tinta-cls)'>" + nameOf(p.id).replace(firstOf(p.id), "").trim().slice(0, 22) + "</span></span><span class='vbar'>" +
       "<span class='b " + (est ? "est" : "sol") + "' style='left:" + x(eb) + "%;width:" + Math.max(1, x(end) - x(eb)) + "%;--bc:" + bc + "'></span>" +
       (realD ? "<span class='ev f' style='left:calc(" + x(d) + "% - 3px)' title='óbito'></span>" : "") + "</span>";
-    row.onclick = () => { goView("arvore"); setTimeout(() => { maxGenShown = Math.max(maxGenShown, (p.generation || 1) + 1); renderTree(); select(p.id); }, 60); };
+    row.onclick = () => { goView("arvore"); setTimeout(() => { maxGenShown = Math.min(10, Math.max(maxGenShown, (p.generation || 1) + 1)); renderTree(); select(p.id); }, 60); };
     vl.appendChild(row);
   });
 }
@@ -1344,7 +1347,7 @@ renderVidas();
 
 /* global keys */
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeFolio(); clearSel(); kinMode = false; kinA = null; $("#kb").classList.remove("on"); closeLb(); }
+  if (e.key === "Escape") { closeFolio(); clearSel(); kinMode = false; kinA = null; const _kb = $("#kb"); if (_kb) { _kb.classList.remove("on"); _kb.setAttribute("aria-pressed", "false"); } closeLb(); }
 });
 function rebuildColors() { renderVidas(); if (document.getElementById('treesvg')) renderTree(); }
 
